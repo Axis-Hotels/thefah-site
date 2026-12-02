@@ -15,26 +15,65 @@
     "en": {
       "name": "Standard Double",
       "specs": "14.5 m² · Up to 2 guests · 1 double bed, 160 cm wide",
-      "text": "A compact room to settle into after a day out in Bangkok.",
-      "inroom_label": "In your room",
-      "inroom": "Air conditioning, free Wi-Fi, satellite TV, a kettle with tea and coffee, a safe and a hairdryer. Minibar or refrigerator.",
-      "outlook": "The window faces an internal ventilation shaft. This is a quieter choice than the street-facing rooms."
+      "text": "A quiet 14.5 m² room where you can unwind after a day exploring Bangkok. The window faces the interior of the building, without a city view.",
+      "outlook": "",
+      "subtitle": "a quiet room for one or two",
+      "equipment": [
+        [
+          "For a good night’s sleep",
+          "A 160 cm-wide double bed and air conditioning."
+        ],
+        [
+          "Tea and coffee",
+          "Kettle, tea, coffee, and a minibar or fridge."
+        ],
+        [
+          "Entertainment",
+          "Free Wi-Fi and satellite TV."
+        ]
+      ]
     },
     "ru": {
       "name": "Standard Double",
       "specs": "14,5 м² · до 2 гостей · 1 двуспальная кровать 160 см",
-      "text": "Компактный номер, где приятно отдохнуть после дня в Бангкоке.",
-      "inroom_label": "В номере",
-      "inroom": "Кондиционер, бесплатный Wi-Fi, спутниковое ТВ, чайник, чай и кофе, сейф и фен. Мини-бар или холодильник.",
-      "outlook": "Окно выходит во внутреннюю вентиляционную шахту. Здесь тише, чем в номерах со стороны улицы."
+      "text": "Тихий номер площадью 14,5 м², где приятно отдохнуть после прогулок по Бангкоку. Окно выходит во внутреннюю часть здания, без вида на город.",
+      "outlook": "",
+      "subtitle": "тихий номер для одного или двоих",
+      "equipment": [
+        [
+          "Для сна",
+          "Двуспальная кровать шириной 160 см и кондиционер."
+        ],
+        [
+          "Чай и кофе",
+          "Чайник, чай, кофе, мини-бар или холодильник."
+        ],
+        [
+          "Для отдыха",
+          "Бесплатный Wi-Fi и спутниковое ТВ."
+        ]
+      ]
     },
     "th": {
       "name": "Standard Double",
       "specs": "14.5 ตร.ม. · สูงสุด 2 ท่าน · เตียงใหญ่ 1 เตียง กว้าง 160 ซม.",
-      "text": "ห้องพักขนาดกะทัดรัด เหมาะสำหรับกลับมาพักผ่อนหลังเที่ยวกรุงเทพฯ มาทั้งวัน",
-      "inroom_label": "ภายในห้อง",
-      "inroom": "เครื่องปรับอากาศ Wi-Fi ฟรี ทีวีพร้อมช่องดาวเทียม กาต้มน้ำพร้อมชาและกาแฟ ตู้เซฟ และไดร์เป่าผม พร้อมมินิบาร์หรือตู้เย็น",
-      "outlook": "หน้าต่างหันเข้าหาช่องระบายอากาศภายในอาคาร ห้องนี้จึงเงียบกว่าห้องฝั่งถนน"
+      "text": "ห้องขนาด 14.5 ตร.ม. สำหรับพักผ่อนหลังออกไปเที่ยวกรุงเทพฯ หน้าต่างหันเข้าด้านในอาคาร จึงไม่มีวิวเมือง",
+      "outlook": "",
+      "subtitle": "ห้องเงียบสงบสำหรับหนึ่งหรือสองคน",
+      "equipment": [
+        [
+          "มุมนอน",
+          "เตียงคู่กว้าง 160 ซม. และเครื่องปรับอากาศ"
+        ],
+        [
+          "ชาและกาแฟ",
+          "กาต้มน้ำ ชา กาแฟ และมินิบาร์หรือตู้เย็น"
+        ],
+        [
+          "สำหรับพักผ่อน",
+          "Wi-Fi ฟรีและทีวีดาวเทียม"
+        ]
+      ]
     },
     "schema_beds": [
       [
@@ -55,6 +94,7 @@
       "friends"
     ],
     "photos": [
+      "fah-twin-window",
       "twin-main",
       "twin-beds",
       "twin-beds-2",
@@ -64,26 +104,65 @@
     "en": {
       "name": "Deluxe Twin",
       "specs": "15 m² · Up to 2 guests · 2 single beds, each 110 cm wide",
-      "text": "A cosy room with two single beds.",
-      "inroom_label": "In your room",
-      "inroom": "Air conditioning, free Wi-Fi, satellite TV, a kettle with tea and coffee, a safe and a hairdryer. Minibar or refrigerator.",
-      "outlook": "The room faces the street on the hotel entrance side. The façade partly screens the view."
+      "text": "Ideal for a trip with a friend or colleague. Explore Bangkok together, then come back to your own beds in this 15 m² room. The window faces the street by the entrance, with the façade partly screening the view.",
+      "outlook": "",
+      "subtitle": "two separate beds",
+      "equipment": [
+        [
+          "For a good night’s sleep",
+          "Two 110 cm-wide single beds and air conditioning."
+        ],
+        [
+          "Tea and coffee",
+          "Kettle, tea, coffee, and a minibar or fridge."
+        ],
+        [
+          "Essentials",
+          "Free Wi-Fi, satellite TV, a safe and a hairdryer."
+        ]
+      ]
     },
     "ru": {
       "name": "Deluxe Twin",
       "specs": "15 м² · до 2 гостей · 2 односпальные кровати по 110 см",
-      "text": "Уютный номер с двумя раздельными кроватями.",
-      "inroom_label": "В номере",
-      "inroom": "Кондиционер, бесплатный Wi-Fi, спутниковое ТВ, чайник, чай и кофе, сейф и фен. Мини-бар или холодильник.",
-      "outlook": "Номер выходит на улицу со стороны входа. Фасад частично закрывает обзор."
+      "text": "Подойдёт для поездки с другом или коллегой. Днём можно вместе исследовать Бангкок, а вечером у каждого будет своя кровать. Площадь номера — 15 м². Окно выходит на улицу со стороны входа, обзор частично закрывает фасад.",
+      "outlook": "",
+      "subtitle": "две отдельные кровати",
+      "equipment": [
+        [
+          "Для сна",
+          "Две односпальные кровати шириной 110 см каждая и кондиционер."
+        ],
+        [
+          "Чай и кофе",
+          "Чайник, чай, кофе, мини-бар или холодильник."
+        ],
+        [
+          "Под рукой",
+          "Бесплатный Wi-Fi, спутниковое ТВ, сейф и фен."
+        ]
+      ]
     },
     "th": {
       "name": "Deluxe Twin",
       "specs": "15 ตร.ม. · สูงสุด 2 ท่าน · เตียงเดี่ยว 2 เตียง กว้างเตียงละ 110 ซม.",
-      "text": "ห้องพักแสนสบายพร้อมเตียงเดี่ยว 2 เตียง",
-      "inroom_label": "ภายในห้อง",
-      "inroom": "เครื่องปรับอากาศ Wi-Fi ฟรี ทีวีพร้อมช่องดาวเทียม กาต้มน้ำพร้อมชาและกาแฟ ตู้เซฟ และไดร์เป่าผม พร้อมมินิบาร์หรือตู้เย็น",
-      "outlook": "ห้องอยู่ฝั่งถนนด้านทางเข้าโรงแรม โดยมีส่วนหน้าของอาคารบังวิวบางส่วน"
+      "text": "เหมาะสำหรับทริปกับเพื่อนหรือเพื่อนร่วมงาน ออกไปเที่ยวกรุงเทพฯ ด้วยกัน แล้วกลับมาพักบนเตียงของตัวเองในห้องขนาด 15 ตร.ม. หน้าต่างหันไปทางถนนฝั่งทางเข้า มีส่วนหน้าของอาคารบังวิวบางส่วน",
+      "outlook": "",
+      "subtitle": "ห้องพักพร้อมเตียงเดี่ยวสองเตียง",
+      "equipment": [
+        [
+          "มุมนอน",
+          "เตียงเดี่ยวสองเตียง กว้างเตียงละ 110 ซม. และเครื่องปรับอากาศ"
+        ],
+        [
+          "ชาและกาแฟ",
+          "กาต้มน้ำ ชา กาแฟ และมินิบาร์หรือตู้เย็น"
+        ],
+        [
+          "ของใช้ในห้อง",
+          "Wi-Fi ฟรี ทีวีดาวเทียม ตู้เซฟ และไดร์เป่าผม"
+        ]
+      ]
     },
     "schema_beds": [
       [
@@ -104,6 +183,7 @@
       "couple"
     ],
     "photos": [
+      "fah-room-red",
       "king-red",
       "king-charcoal",
       "king-reverse",
@@ -113,26 +193,65 @@
     "en": {
       "name": "Deluxe Double",
       "specs": "15 m² · Up to 2 guests · 1 double bed, 190 cm wide",
-      "text": "A wide double bed and a cosy setting make this a comfortable choice for a stay for two.",
-      "inroom_label": "In your room",
-      "inroom": "Air conditioning, free Wi-Fi, satellite TV, a kettle with tea and coffee, a safe and a hairdryer. Minibar or refrigerator.",
-      "outlook": "Some rooms face the street, with views partly screened by the façade. Others face a neighbouring construction site."
+      "text": "A cosy 15 m² room for two. Head out for dinner or drinks in Silom, then walk back to the hotel and unwind.",
+      "outlook": "Some rooms face the street, with views partly screened by the façade. Others face a neighbouring construction site.",
+      "subtitle": "a room for a trip for two",
+      "equipment": [
+        [
+          "For a good night’s sleep",
+          "A double bed and air conditioning."
+        ],
+        [
+          "Tea and coffee",
+          "Kettle, tea, coffee, and a minibar or fridge."
+        ],
+        [
+          "Entertainment",
+          "Free Wi-Fi and satellite TV."
+        ]
+      ]
     },
     "ru": {
       "name": "Deluxe Double",
       "specs": "15 м² · до 2 гостей · 1 двуспальная кровать 190 см",
-      "text": "Широкая двуспальная кровать и уютная обстановка для комфортной поездки вдвоём.",
-      "inroom_label": "В номере",
-      "inroom": "Кондиционер, бесплатный Wi-Fi, спутниковое ТВ, чайник, чай и кофе, сейф и фен. Мини-бар или холодильник.",
-      "outlook": "Часть номеров выходит на улицу с ограниченным обзором, остальные — в сторону стройплощадки."
+      "text": "Уютный номер площадью 15 м² для двоих. Отсюда удобно выйти на ужин или в бары Силома, а вечером вернуться пешком и отдохнуть после прогулки.",
+      "outlook": "Часть номеров выходит на улицу с ограниченным обзором, остальные — в сторону стройплощадки.",
+      "subtitle": "номер для поездки вдвоём",
+      "equipment": [
+        [
+          "Для сна",
+          "Двуспальная кровать и кондиционер."
+        ],
+        [
+          "Чай и кофе",
+          "Чайник, чай, кофе, мини-бар или холодильник."
+        ],
+        [
+          "Для отдыха",
+          "Бесплатный Wi-Fi и спутниковое ТВ."
+        ]
+      ]
     },
     "th": {
       "name": "Deluxe Double",
       "specs": "15 ตร.ม. · สูงสุด 2 ท่าน · เตียงใหญ่ 1 เตียง กว้าง 190 ซม.",
-      "text": "ห้องพักบรรยากาศอบอุ่นพร้อมเตียงใหญ่กว้าง นอนสบายสำหรับทริปสองคน",
-      "inroom_label": "ภายในห้อง",
-      "inroom": "เครื่องปรับอากาศ Wi-Fi ฟรี ทีวีพร้อมช่องดาวเทียม กาต้มน้ำพร้อมชาและกาแฟ ตู้เซฟ และไดร์เป่าผม พร้อมมินิบาร์หรือตู้เย็น",
-      "outlook": "บางห้องหันออกฝั่งถนนและมีส่วนหน้าของอาคารบังวิวบางส่วน ห้องอื่น ๆ หันไปทางพื้นที่ก่อสร้างข้างโรงแรม"
+      "text": "ห้องบรรยากาศอบอุ่นขนาด 15 ตร.ม. สำหรับสองคน ออกไปรับประทานมื้อเย็นหรือแวะบาร์ในสีลม แล้วเดินกลับมาพักผ่อนที่โรงแรมได้สะดวก",
+      "outlook": "บางห้องหันออกฝั่งถนนและมีส่วนหน้าของอาคารบังวิวบางส่วน ห้องอื่น ๆ หันไปทางพื้นที่ก่อสร้างข้างโรงแรม",
+      "subtitle": "ห้องสำหรับทริปสองคน",
+      "equipment": [
+        [
+          "มุมนอน",
+          "เตียงคู่และเครื่องปรับอากาศ"
+        ],
+        [
+          "ชาและกาแฟ",
+          "กาต้มน้ำ ชา กาแฟ และมินิบาร์หรือตู้เย็น"
+        ],
+        [
+          "สำหรับพักผ่อน",
+          "Wi-Fi ฟรีและทีวีดาวเทียม"
+        ]
+      ]
     },
     "schema_beds": [
       [
@@ -153,6 +272,7 @@
       "occasion"
     ],
     "photos": [
+      "fah-suite-screen",
       "suite-bedroom",
       "suite-living",
       "suite-living-2",
@@ -162,26 +282,77 @@
     "en": {
       "name": "Penthouse Suite",
       "specs": "44.6 m² · Up to 2 guests · 1 double bed",
-      "text": "Take your time over breakfast in your own kitchen or unwind on your private balcony. The suite also has a sofa, a bathtub and a shower.",
-      "inroom_label": "In your room",
-      "inroom": "Air conditioning, free Wi-Fi, satellite TV, a kettle with tea and coffee, a safe and a hairdryer.",
-      "outlook": "The balcony looks out over the city, with a neighbouring construction site also in view."
+      "text": "A 44.6 m² suite for two with a kitchen and a private balcony. Make breakfast, take your coffee out onto the balcony, or settle into the sofa or run a bath after a day out.",
+      "outlook": "The balcony overlooks the city.",
+      "subtitle": "morning coffee overlooking Bangkok",
+      "equipment": [
+        [
+          "Kitchen",
+          "Private kitchen, kettle, tea and coffee."
+        ],
+        [
+          "Living area",
+          "Sofa and private balcony with a city view."
+        ],
+        [
+          "Bathroom",
+          "Bathtub, shower and hairdryer."
+        ],
+        [
+          "In the suite",
+          "Air conditioning, free Wi-Fi and satellite TV."
+        ]
+      ]
     },
     "ru": {
       "name": "Penthouse Suite",
       "specs": "44,6 м² · до 2 гостей · 1 двуспальная кровать",
-      "text": "Пентхаус для неспешных завтраков на своей кухне и отдыха на собственном балконе. Внутри есть диван, ванна и душ.",
-      "inroom_label": "В номере",
-      "inroom": "Кондиционер, бесплатный Wi-Fi, спутниковое ТВ, чайник, чай и кофе, сейф и фен.",
-      "outlook": "С балкона видно город и соседнюю стройплощадку."
+      "text": "44,6 м² для двоих, со своей кухней и балконом. Можно приготовить завтрак, вынести кофе на балкон, а после прогулки устроиться на диване или набрать ванну.",
+      "outlook": "С балкона открывается вид на город.",
+      "subtitle": "утро на балконе с видом на Бангкок",
+      "equipment": [
+        [
+          "Кухня",
+          "Собственная кухня, чайник, чай и кофе."
+        ],
+        [
+          "Зона отдыха",
+          "Диван и личный балкон с видом на город."
+        ],
+        [
+          "Ванная",
+          "Ванна, душ и фен."
+        ],
+        [
+          "Для комфорта",
+          "Кондиционер, бесплатный Wi-Fi и спутниковое ТВ."
+        ]
+      ]
     },
     "th": {
       "name": "Penthouse Suite",
       "specs": "44.6 ตร.ม. · สูงสุด 2 ท่าน · เตียงใหญ่ 1 เตียง",
-      "text": "ค่อย ๆ ทานมื้อเช้าในครัวส่วนตัว หรือนั่งพักที่ระเบียงของคุณ ภายในห้องมีโซฟา อ่างอาบน้ำ และฝักบัว",
-      "inroom_label": "ภายในห้อง",
-      "inroom": "เครื่องปรับอากาศ Wi-Fi ฟรี ทีวีพร้อมช่องดาวเทียม กาต้มน้ำพร้อมชาและกาแฟ ตู้เซฟ และไดร์เป่าผม",
-      "outlook": "จากระเบียงมองเห็นตัวเมืองและพื้นที่ก่อสร้างข้างโรงแรม"
+      "text": "ห้องขนาด 44.6 ตร.ม. สำหรับสองคน มีครัวและระเบียงส่วนตัว ทำอาหารเช้าแล้วออกไปจิบกาแฟที่ระเบียง พอกลับจากเที่ยวก็เอนหลังบนโซฟาหรือแช่น้ำในอ่างได้",
+      "outlook": "จากระเบียงมองเห็นวิวเมือง",
+      "subtitle": "จิบกาแฟยามเช้าพร้อมวิวกรุงเทพฯ",
+      "equipment": [
+        [
+          "ครัว",
+          "ครัวส่วนตัว กาต้มน้ำ ชาและกาแฟ"
+        ],
+        [
+          "มุมนั่งพัก",
+          "โซฟาและระเบียงส่วนตัวพร้อมวิวเมือง"
+        ],
+        [
+          "ห้องน้ำ",
+          "อ่างอาบน้ำ ฝักบัว และไดร์เป่าผม"
+        ],
+        [
+          "ภายในห้อง",
+          "เครื่องปรับอากาศ Wi-Fi ฟรี และทีวีดาวเทียม"
+        ]
+      ]
     },
     "schema_beds": [
       [
@@ -205,37 +376,77 @@
     "fits": [
       "family"
     ],
-    "photos": [],
+    "photos": [
+      "fah-suite-screen",
+      "suite-bedroom"
+    ],
     "en": {
       "name": "Two-bedroom Deluxe",
       "specs": "32 m² · Up to 4 guests · 2 bedrooms",
-      "text": "A two-bedroom family room with space to unwind together and a separate room to retire to. Two double beds, or one double bed and two single beds. Rooms 204–205 have two double beds, each 190 cm wide.",
-      "inroom_label": "In each room",
-      "inroom": "Air conditioning, free Wi-Fi, satellite TV, a kettle with tea and coffee, a safe and a hairdryer. Minibar or refrigerator.",
-      "outlook": ""
+      "text": "Two bedrooms across 32 m², connected by an internal door. Put the children to bed in one room and carry on with your evening in the other.",
+      "outlook": "",
+      "photo_note": "Photos show the Penthouse Suite bedroom",
+      "subtitle": "two connecting bedrooms for up to 4 guests",
+      "equipment": [
+        [
+          "In each room",
+          "Air conditioning, free Wi-Fi and satellite TV."
+        ],
+        [
+          "Tea and coffee",
+          "Kettle, tea, coffee, and a minibar or fridge."
+        ],
+        [
+          "Essentials",
+          "Safe and hairdryer."
+        ]
+      ]
     },
     "ru": {
       "name": "Two-bedroom Deluxe",
       "specs": "32 м² · до 4 гостей · 2 спальни",
-      "text": "Семейный номер с двумя спальнями, где удобно отдыхать вместе и у каждого есть личное пространство. Две двуспальные кровати или одна двуспальная и две односпальные. В номерах 204–205 две двуспальные кровати по 190 см.",
-      "inroom_label": "В каждой комнате",
-      "inroom": "Кондиционер, бесплатный Wi-Fi, спутниковое ТВ, чайник, чай и кофе, сейф и фен. Мини-бар или холодильник.",
-      "outlook": ""
+      "text": "Две спальни на 32 м², соединённые внутренней дверью. Особенно удобно для семьи с детьми: можно уложить ребёнка в одной комнате и продолжить вечер в другой.",
+      "outlook": "",
+      "photo_note": "На фото спальня Penthouse Suite",
+      "subtitle": "две смежные спальни до 4 гостей",
+      "equipment": [
+        [
+          "В каждой комнате",
+          "Кондиционер, бесплатный Wi-Fi и спутниковое ТВ."
+        ],
+        [
+          "Чай и кофе",
+          "Чайник, чай, кофе, мини-бар или холодильник."
+        ],
+        [
+          "Под рукой",
+          "Сейф и фен."
+        ]
+      ]
     },
     "th": {
       "name": "Two-bedroom Deluxe",
       "specs": "32 ตร.ม. · สูงสุด 4 ท่าน · 2 ห้องนอน",
-      "text": "ห้องพักสำหรับครอบครัวพร้อม 2 ห้องนอน เหมาะกับการใช้เวลาด้วยกันและยังมีพื้นที่ส่วนตัว มีเตียงใหญ่ 2 เตียง หรือเตียงใหญ่ 1 เตียงกับเตียงเดี่ยว 2 เตียง ห้อง 204–205 มีเตียงใหญ่ 2 เตียง กว้างเตียงละ 190 ซม.",
-      "inroom_label": "ภายในแต่ละห้อง",
-      "inroom": "เครื่องปรับอากาศ Wi-Fi ฟรี ทีวีพร้อมช่องดาวเทียม กาต้มน้ำพร้อมชาและกาแฟ ตู้เซฟ และไดร์เป่าผม พร้อมมินิบาร์หรือตู้เย็น",
-      "outlook": ""
-    },
-    "schema_beds": [
-      [
-        2,
-        "Double bed"
+      "text": "พื้นที่ 32 ตร.ม. มีสองห้องนอนเชื่อมถึงกันด้วยประตูด้านใน เหมาะกับครอบครัวที่ให้เด็กเข้านอนในห้องหนึ่งและใช้เวลาในอีกห้องหนึ่ง",
+      "outlook": "",
+      "photo_note": "ภาพถ่ายเป็นห้องนอนของ Penthouse Suite",
+      "subtitle": "สองห้องนอนเชื่อมถึงกัน รองรับสูงสุด 4 คน",
+      "equipment": [
+        [
+          "ภายในแต่ละห้อง",
+          "เครื่องปรับอากาศ Wi-Fi ฟรี และทีวีดาวเทียม"
+        ],
+        [
+          "ชาและกาแฟ",
+          "กาต้มน้ำ ชา กาแฟ และมินิบาร์หรือตู้เย็น"
+        ],
+        [
+          "ของใช้ในห้อง",
+          "ตู้เซฟและไดร์เป่าผม"
+        ]
       ]
-    ],
+    },
+    "schema_beds": [],
     "schema_amenities": [
       "Minibar or refrigerator",
       "Two bedrooms"
@@ -250,45 +461,77 @@
     "fits": [
       "family"
     ],
-    "photos": [],
+    "photos": [
+      "fah-suite-screen",
+      "suite-bedroom"
+    ],
     "en": {
       "name": "Three-bedroom Deluxe",
       "specs": "46 m² · Up to 6 guests · 3 bedrooms",
-      "text": "A comfortable choice when the whole family is coming to Bangkok, with three separate bedrooms. Two bedrooms have double beds, one 190 cm wide and one 160 cm wide. The third has two single beds, each 110 cm wide.",
-      "inroom_label": "In each room",
-      "inroom": "Air conditioning, free Wi-Fi, satellite TV, a kettle with tea and coffee, a safe and a hairdryer. Minibar or refrigerator.",
-      "outlook": ""
+      "text": "46 m² for a large family or a group of friends. Three bedrooms let you stay together and keep your own schedules, whether you’re up early for coffee or out late in Silom.",
+      "outlook": "",
+      "photo_note": "Photos show the Penthouse Suite bedroom",
+      "subtitle": "three connecting bedrooms for up to 6 guests",
+      "equipment": [
+        [
+          "In each room",
+          "Air conditioning, free Wi-Fi and satellite TV."
+        ],
+        [
+          "Tea and coffee",
+          "Kettle, tea, coffee, and a minibar or fridge."
+        ],
+        [
+          "Essentials",
+          "Safe and hairdryer."
+        ]
+      ]
     },
     "ru": {
       "name": "Three-bedroom Deluxe",
       "specs": "46 м² · до 6 гостей · 3 спальни",
-      "text": "Семейный номер с тремя отдельными спальнями. Удобно, когда в Бангкок едет вся семья. Две двуспальные кровати шириной 190 и 160 см в отдельных спальнях. В третьей спальне две односпальные кровати по 110 см.",
-      "inroom_label": "В каждой комнате",
-      "inroom": "Кондиционер, бесплатный Wi-Fi, спутниковое ТВ, чайник, чай и кофе, сейф и фен. Мини-бар или холодильник.",
-      "outlook": ""
+      "text": "46 м² для большой семьи или компании друзей. Три спальни позволяют поселиться вместе, даже если у всех разное расписание: кто-то любит рано вставать и идти за кофе, а кто-то возвращается поздно после вечера в Силоме.",
+      "outlook": "",
+      "photo_note": "На фото спальня Penthouse Suite",
+      "subtitle": "три смежные спальни до 6 гостей",
+      "equipment": [
+        [
+          "В каждой комнате",
+          "Кондиционер, бесплатный Wi-Fi и спутниковое ТВ."
+        ],
+        [
+          "Чай и кофе",
+          "Чайник, чай, кофе, мини-бар или холодильник."
+        ],
+        [
+          "Под рукой",
+          "Сейф и фен."
+        ]
+      ]
     },
     "th": {
       "name": "Three-bedroom Deluxe",
       "specs": "46 ตร.ม. · สูงสุด 6 ท่าน · 3 ห้องนอน",
-      "text": "ห้องพักสำหรับครอบครัวพร้อม 3 ห้องนอนแยกกัน เหมาะสำหรับทริปกรุงเทพฯ ที่มากันทั้งครอบครัว สองห้องมีเตียงใหญ่กว้าง 190 ซม. และ 160 ซม. ตามลำดับ อีกห้องมีเตียงเดี่ยว 2 เตียง กว้างเตียงละ 110 ซม.",
-      "inroom_label": "ภายในแต่ละห้อง",
-      "inroom": "เครื่องปรับอากาศ Wi-Fi ฟรี ทีวีพร้อมช่องดาวเทียม กาต้มน้ำพร้อมชาและกาแฟ ตู้เซฟ และไดร์เป่าผม พร้อมมินิบาร์หรือตู้เย็น",
-      "outlook": ""
-    },
-    "schema_beds": [
-      [
-        1,
-        "Double bed, 190 cm"
-      ],
-      [
-        1,
-        "Double bed, 160 cm"
-      ],
-      [
-        2,
-        "Single bed, 110 cm"
+      "text": "พื้นที่ 46 ตร.ม. สำหรับครอบครัวใหญ่หรือกลุ่มเพื่อน สามห้องนอนช่วยให้พักด้วยกันได้แม้แต่ละคนจะมีแผนต่างกัน ทั้งคนที่ตื่นเช้าไปจิบกาแฟและคนที่กลับดึกจากสีลม",
+      "outlook": "",
+      "photo_note": "ภาพถ่ายเป็นห้องนอนของ Penthouse Suite",
+      "subtitle": "สามห้องนอนเชื่อมถึงกัน รองรับสูงสุด 6 คน",
+      "equipment": [
+        [
+          "ภายในแต่ละห้อง",
+          "เครื่องปรับอากาศ Wi-Fi ฟรี และทีวีดาวเทียม"
+        ],
+        [
+          "ชาและกาแฟ",
+          "กาต้มน้ำ ชา กาแฟ และมินิบาร์หรือตู้เย็น"
+        ],
+        [
+          "ของใช้ในห้อง",
+          "ตู้เซฟและไดร์เป่าผม"
+        ]
       ]
-    ],
+    },
+    "schema_beds": [],
     "schema_amenities": [
       "Minibar or refrigerator",
       "Three bedrooms"

@@ -1,0 +1,43 @@
+{
+  "title": {"ru": "Что говорят гости The Fah", "en": "What guests say about The Fah", "th": "ความคิดเห็นของผู้เข้าพัก The Fah"},
+  "note": {"ru": "Из ранее опубликованных отзывов об отеле.", "en": "From previously published reviews of the hotel.", "th": "จากรีวิวโรงแรมที่เผยแพร่ก่อนหน้านี้"},
+  "link": {"ru": "Читать на {source}", "en": "Read on {source}", "th": "อ่านบน {source}"},
+  "items": [
+    {
+      "author": "Andray S.",
+      "rating": "9.7/10",
+      "source": "Traveloka",
+      "url": "https://www.traveloka.com/en-en/user/review/consumption/HOTEL/GENERAL/1000000672037",
+      "anchor": "Small room, but the room really nice, clean, cozy.",
+      "summary": {
+        "ru": "Гость отметил, что номер небольшой, чистый и уютный, а до BTS, кафе и баров легко дойти пешком.",
+        "en": "The guest found the small room clean and cosy and liked being within walking distance of the BTS, cafés and bars.",
+        "th": "ผู้เข้าพักชอบห้องที่แม้จะเล็กแต่สะอาดและอบอุ่น รวมถึงทำเลที่เดินไป BTS คาเฟ่ และบาร์ได้"
+      }
+    },
+    {
+      "author": "Micheal Morgan",
+      "rating": "10/10",
+      "source": "Expedia",
+      "url": "https://www.expedia.com/Bangkok-Hotels-The-FAH-Silom.h17680217.Hotel-Information",
+      "anchor": "Great place very friendly staff great customer service",
+      "summary": {
+        "ru": "После пяти ночей в отеле гость особенно похвалил дружелюбную команду и обслуживание.",
+        "en": "After a five-night stay, the guest singled out the friendly staff and the quality of service.",
+        "th": "หลังพักห้าคืน ผู้เข้าพักชื่นชมความเป็นมิตรของพนักงานและการบริการ"
+      }
+    },
+    {
+      "author": "Sentot M.",
+      "rating": "9.4/10",
+      "source": "Traveloka",
+      "url": "https://www.traveloka.com/en-en/user/review/consumption/HOTEL/GENERAL/1000000672037",
+      "anchor": "A cute little boutique hotel right in the heart of Silom.",
+      "summary": {
+        "ru": "Гостю запомнилась удобная кровать. Ещё он отметил, что от отеля легко дойти пешком до ресторанов и BTS Sala Daeng.",
+        "en": "The guest praised the comfortable bed and liked being able to walk to restaurants and Sala Daeng BTS.",
+        "th": "ผู้เข้าพักประทับใจเตียงนอนสบายและชอบที่เดินไปยังร้านอาหารและ BTS ศาลาแดงได้"
+      }
+    }
+  ]
+}

@@ -167,11 +167,14 @@
 
 /* rooms */
 .fah-rooms { background: var(--paper); }
-.fah-who p { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.fah-rooms__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 17px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.fah-rooms__header h2 { color: var(--navy); }
+.fah-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.fah-who p { font-size: 13px; font-weight: 600; color: var(--muted); }
 .fah--th .fah-who p { letter-spacing: 0; font-size: 15px; }
 .fah-rooms__grid { display: grid; grid-template-columns: minmax(250px, 3fr) minmax(0, 9fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 .fah-rooms__side { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 28px; }
-.fah-tabs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.fah-tabs { display: flex; flex-direction: column; }
 .fah-tab { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 2px 8px; text-align: left; padding: 18px 8px 18px 0; border-bottom: 1px solid var(--line); transition: padding .35s var(--ease); }
 .fah-tab__n { grid-row: span 2; font: 500 13px/1.9 var(--body); color: var(--muted); }
 .fah-tab__name { font: 400 20px/1.25 var(--display); color: var(--slate); transition: color .25s; }
@@ -328,36 +331,6 @@
 .fah-route.is-on .fah-step:nth-child(6) { animation-delay: .3s; } .fah-route.is-on .fah-step:nth-child(7) { animation-delay: .36s; }
 .fah-route.is-on .fah-step:nth-child(8) { animation-delay: .42s; } .fah-route.is-on .fah-step:nth-child(9) { animation-delay: .48s; }
 
-/* request */
-.fah-request { background: var(--mist); }
-.fah-request__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
-.fah-request h2 { color: var(--navy); margin-bottom: 22px; }
-.fah-request__photo { margin-top: 40px; max-width: 360px; aspect-ratio: 4 / 5; border-radius: 999px 999px 18px 18px; overflow: hidden; }
-.fah-request__photo img { width: 100%; height: 100%; object-fit: cover; }
-.fah-form { background: var(--paper); border-radius: 28px; padding: clamp(22px, 3.5vw, 48px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 40px 80px -50px rgba(16,40,67,.35); }
-.fah-form legend { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-.fah--th .fah-form legend { letter-spacing: 0; font-size: 15px; }
-.fah-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.fah-form__row--4 { grid-template-columns: 1fr 1fr .6fr .6fr; }
-/* the form column can be narrow on mid-size screens: two per row once the form itself is under 560px */
-.fah-form { container-type: inline-size; }
-@container (max-width: 560px) { .fah-form__row--4 { grid-template-columns: 1fr 1fr; } }
-.fah-field { position: relative; display: block; }
-.fah-field input, .fah-field textarea { width: 100%; border: 1px solid var(--line); border-radius: 14px; background: var(--ivory); padding: 26px 16px 10px; font-size: 16px; color: var(--navy); outline: none;
-  transition: border-color .2s, background .2s; -webkit-appearance: none; appearance: none; min-height: 60px; }
-.fah-field textarea { resize: vertical; min-height: 120px; }
-.fah-field input:focus, .fah-field textarea:focus { border-color: var(--navy); background: var(--paper); }
-.fah-field > span { position: absolute; left: 17px; top: 19px; font-size: 15px; color: var(--muted); pointer-events: none; transition: top .2s, font-size .2s; }
-.fah-field input:focus + span, .fah-field input:not(:placeholder-shown) + span, .fah-field input[type="date"] + span, .fah-field input[type="number"] + span, .fah-field--area > span {
-  top: 9px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.fah--th .fah-field > span { letter-spacing: 0 !important; }
-.fah-field.is-error input { border-color: #C0392B; }
-.fah-form__consent { font-size: 12.5px; color: var(--muted); }
-.fah-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.fah-form__status { font-size: 14px; font-weight: 500; color: var(--slate); }
-.fah-form__status.is-ok { color: #2E7D4F; }
-.fah-form__status.is-err { color: #B03A2E; }
-
 /* faq */
 .fah-faq { background: var(--ivory); }
 .fah-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 88px); }
@@ -452,16 +425,12 @@
 .fah-hero[data-fg="light"] .fah-booking ::-webkit-calendar-picker-indicator { filter: invert(1); }
 
 .fah-rooms { padding-top: clamp(64px, 8vw, 110px); }
-.fah-rooms__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; margin-bottom: clamp(40px, 5vw, 64px); }
-.fah-rooms__copy h2 { color: var(--navy); font-size: clamp(32px, 3.8vw, 54px); }
-.fah-rooms__copy .fah-lead { margin-top: 18px; }
 .fah-peek { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; align-items: end; }
 .fah-peek .fah-zoom { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 4.4; }
 .fah-peek li:nth-child(2) .fah-zoom { aspect-ratio: 4 / 5.4; border-radius: 999px 999px 18px 18px; }
 .fah-peek li:nth-child(3) .fah-zoom { aspect-ratio: 1; }
 .fah-peek img, .fah-hotel__photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .fah-peek .fah-zoom:hover img, .fah-hotel__photos .fah-zoom:hover img { transform: scale(1.05); }
-.fah-rooms__side .fah-who p { margin-bottom: 10px; }
 
 .fah-area .fah-numbers { margin: 0 0 clamp(40px, 5vw, 64px); }
 .fah-area__grid { grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); }
@@ -491,7 +460,7 @@
   .fah-hero__bar .fah-booking label + label { border-radius: 14px; box-shadow: none; }
   .fah-hero__bar .fah-booking .fah-booking__guests { grid-column: span 2; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--hero-fg) 18%, transparent); border-radius: 0; }
   .fah-hero__bar .fah-booking button { grid-column: span 2; margin: 6px 0 0; }
-  .fah-rooms__intro, .fah-area__grid { grid-template-columns: minmax(0, 1fr); }
+  .fah-area__grid { grid-template-columns: minmax(0, 1fr); }
   .fah-hotel__photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .fah-hotel__photos li > span { font-size: 12px; }
 }
@@ -580,7 +549,7 @@
   .fah-booking button { grid-column: span 2; min-height: 56px; }
   .fah-numbers { grid-template-columns: 1fr 1fr; }
   .fah-numbers li { padding-bottom: 24px; }
-  .fah-head--row, .fah-hotel__head, .fah-rooms__grid, .fah-area__grid, .fah-transit__grid, .fah-request__grid, .fah-faq__grid, .fah-footer__grid, .fah-amenities, .fah-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .fah-head--row, .fah-hotel__head, .fah-rooms__grid, .fah-area__grid, .fah-transit__grid, .fah-faq__grid, .fah-footer__grid, .fah-amenities, .fah-hero__grid { grid-template-columns: minmax(0, 1fr); }
   .fah-sun { left: calc(70% + var(--sun-x) * .25); top: calc(40px + var(--sun-y) * .12); }
   .fah-map__legend { position: static; max-width: none; border-radius: 0; background: var(--paper); padding: 10px 14px; }
   .fah-rooms__side, .fah-map, .fah-routes { position: relative; top: auto; }
@@ -596,8 +565,6 @@
   .fah-map { order: -1; }
   .fah-ring__t { font-size: 20px; }
   .fah-routes { min-height: 0; }
-  .fah-form__row, .fah-form__row--4 { grid-template-columns: 1fr 1fr; }
-  .fah-request__photo { display: none; }
   .fah-contacts > div { grid-template-columns: 1fr; gap: 2px; }
   .fah-footer__grid { padding-bottom: 180px; }
   .fah-footer__bottom { padding-bottom: 76px; }
@@ -610,7 +577,7 @@
 }
 
 @media (max-width: 520px) {
-  .fah-dests, .fah-form__row { grid-template-columns: 1fr; }
+  .fah-dests { grid-template-columns: 1fr; }
   .fah-numbers strong { font-size: 56px; }
 }
 
@@ -624,4 +591,213 @@
 @media (max-width: 900px) {
   .fah .fah-hero__grid { padding-top: calc(var(--site-menu, 72px) + 24px); }
   .fah .fah-hero__logo { width: 116px; }
+}
+
+/* AXIS Bangkok house palette and editorial typography. */
+.fah {
+  --ivory: #efe8da;
+  --paper: #fbf9f4;
+  --navy: #1d3831;
+  --navy-2: #2f514e;
+  --slate: #31433f;
+  --ink: #1e3834;
+  --muted: #51665f;
+  --copper: #3b726d;
+  --copper-2: #a8c9c8;
+  --mist: #e4ece5;
+  --line: #c3cec5;
+  --display: "IBM Plex Serif", Georgia, serif;
+  --body: Arial, Helvetica, sans-serif;
+}
+.fah--th { --display: "Kanit", Tahoma, sans-serif; --body: "Noto Sans Thai", Tahoma, sans-serif; }
+.fah h2, .fah h3 { font-weight: 500; }
+.fah .fah-btn--copper { background: var(--navy); color: #fff; }
+.fah .fah-btn--copper:hover { background: #345e56; box-shadow: none; }
+.fah-footer .fah-btn--copper { background: #a8c9c8; color: #1d3831; }
+.fah-footer .fah-skybar { position: relative; background: #213d35; }
+.fah-footer .fah-dial { opacity: 1; }
+.fah-footer .fah-city { bottom: 90px; }
+.fah-footer__bottom { background: #172e28; }
+.fah-noimg { background: var(--navy); }
+.fah-footer .fah-sky { background: linear-gradient(to bottom, var(--navy) 0%, var(--navy) 54%, var(--sky2) 86%, var(--sky3)); }
+.fah-footer .fah-sun { top: auto; bottom: 14%; }
+#allrecords .fah-cover a { color: var(--navy); }
+
+/* Shared Bangkok header, search strip and edge-to-edge hotel photography. */
+.fah { --wrap: 1240px; --paper: #f2efe8; --line: #cad5cd; }
+.fah h2 { font-size: clamp(30px,3.1vw,44px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.fah h3 { font-weight: 600; font-size: clamp(24px,2.2vw,32px); }
+.fah .fah-wrap { padding-inline: 24px; }
+.fah-section { padding-block: clamp(45px,5.3vw,76px); }
+.fah-rooms { background: var(--paper); }
+.fah-lead { font-family: var(--display); color: var(--ink); line-height: 1.55; }
+.fah .fah-peek .fah-zoom, .fah .fah-hotel__photos .fah-zoom, .fah-room__media { border-radius: 0; }
+.fah-peek { align-items: stretch; grid-template-columns: repeat(3,1fr); }
+.fah .fah-peek li .fah-zoom { aspect-ratio: 3/4; }
+.fah .fah-kicker { color: #526f69; font: 700 11px/1.4 var(--body); letter-spacing: .18em; }
+.fah-kicker::before { background: #82b0aa; height: 2px; }
+.fah .fah-cover { display: flex; align-items: stretch; justify-content: start; min-height: 0; padding-top: var(--site-menu,0px); color: #171512; background: var(--ivory); }
+.fah-netheader { position: relative; z-index: 5; min-height: 69px; display: flex; align-items: center; gap: 32px; padding: 8px clamp(24px,3.7vw,60px); background: #efe8da; border-bottom: 1px solid #d6d0c5; }
+.fah-has-global-nav .fah-netheader { display: none; }
+.fah-netlogo { display: flex; align-items: center; }
+.fah-netlogo img { display: block; width: 68px; height: auto; }
+.fah-netlinks { display: flex; gap: 28px; margin-left: 20px; }
+.fah-netlinks a, .fah-netbook, .fah-netmobile nav > a { font: 600 14px/1.3 var(--display); text-transform: uppercase; }
+.fah-netlinks a:hover, .fah-netmobile nav > a:hover { text-decoration: underline; }
+.fah-netbook { margin-left: auto; border: 1px solid; border-radius: 16px; padding: 11px 26px; }
+.fah-netmobile { display: none; }
+.fah-cover .fah-hero__bar { width: 100%; background: #f1ede5; padding: 21px 24px; border-bottom: 1px solid #c3cec5; }
+.fah-cover .fah-booking { background: transparent; border: 0; color: #253932; padding: 0; gap: 12px; box-shadow: none; backdrop-filter: none; }
+.fah-cover .fah-booking label, .fah-cover .fah-booking label + label { border: 1px solid #a8c9c8; border-radius: 10px; padding: 5px 15px; box-shadow: none; background: transparent; }
+.fah-cover .fah-booking label:hover { background: #e4ebe4; }
+.fah-cover .fah-booking span { font: 400 13px/1.5 var(--body); letter-spacing: 0; text-transform: none; opacity: 1; color: #56615e; }
+.fah-cover .fah-booking input, .fah-cover .fah-booking select { font-size: 16px; font-weight: 600; }
+.fah-cover .fah-booking button { min-height: 54px; margin: 0; border-radius: 32px; color: #fff; background: #337d7e; padding: 5px 28px; }
+.fah-cover .fah-booking button:hover { background: #2f6465; }
+.fah-cover__spread { position: relative; display: grid; align-items: center; isolation: isolate; color: white; background: #234640; min-height: clamp(475px,39vw,570px); padding: 45px clamp(30px,6.4vw,100px); border-left: clamp(5px,1.35vw,20px) solid #204f4e; }
+.fah-cover__visual { margin: 0; position: absolute; inset: 0; z-index: -2; }
+.fah-cover__visual button, .fah-cover__visual img { width: 100%; height: 100%; display: block; }
+.fah-cover__visual img { object-fit: cover; object-position: 50% 52%; }
+.fah-cover__spread::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; background: linear-gradient(90deg,rgba(19,27,26,.92),rgba(22,29,29,.78) 29%,rgba(22,29,29,.24) 52%,transparent 75%); }
+.fah-cover__visual figcaption { position: absolute; bottom: 12px; right: 18px; color: white; padding: 3px 9px; background: rgba(15,26,24,.72); font-size: 11px; pointer-events: none; }
+.fah-cover__story { max-width: 455px; pointer-events: none; }
+.fah-cover__logo { color: #fff; width: clamp(164px, 16vw, 220px); margin-bottom: 20px; }
+.fah-cover__logo svg { display: block; width: 100%; height: auto; }
+.fah .fah-cover h1 { font: 600 clamp(34px,3.1vw,46px)/1.1 var(--display); letter-spacing: -.017em; margin: 0 0 16px; }
+.fah-cover__lead { font: 400 clamp(17px,1.25vw,18px)/1.5 var(--display); }
+.fah-welcome { font: italic 400 clamp(17px,1.4vw,20px)/1.4 var(--display); margin-top: 15px; }
+.fah-cover__explore, #allrecords .fah-cover .fah-cover__explore { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; min-width: 236px; margin-top: 30px; padding: 12px 24px; background: #406968; border: 1px solid #c0ceca; border-radius: 14px; color: white; font: 600 15px/1.3 var(--display); text-transform: uppercase; pointer-events: auto; }
+.fah-cover__explore:hover { background: #305a58; }
+.fah--th .fah-cover h1 { line-height: 1.2; letter-spacing: 0; }
+.fah--th .fah-welcome { font-style: normal; }
+@media (max-width: 900px) {
+  .fah-cover .fah-booking { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .fah-cover .fah-booking label, .fah-cover .fah-booking .fah-booking__guests { border-radius: 10px; box-shadow: none; }
+  .fah-cover .fah-booking button { margin: 0; }
+  .fah-cover__spread { order: 1; min-height: 510px; padding: 35px 26px 42px; border: 0; align-items: start; }
+  .fah-cover__story { max-width: 430px; }
+  .fah-cover__logo { width: 155px; margin-bottom: 15px; }
+  .fah-cover__spread::before { background: linear-gradient(105deg,rgba(18,28,27,.93),rgba(20,29,28,.7) 45%,rgba(20,29,28,.16) 85%); }
+  .fah-cover__visual img { object-position: 56% 50%; }
+  .fah-cover__lead { font-size: 16px; max-width: 24em; }
+  .fah-cover .fah-hero__bar { order: 2; padding: 18px 20px; }
+  .fah .fah-cover h1 { font-size: clamp(29px,7.7vw,38px); }
+  .fah-cover__story .fah-cover__explore { margin-top: 32px; }
+}
+.fah .fah-peek li:nth-child(n) .fah-zoom,
+.fah .fah-hotel__photos li:nth-child(n) .fah-zoom { border-radius: 0; }
+
+/* Keep the map image and its marker overlay in the same box at every width. */
+.fah-map__canvas { position: relative; }
+.fah-map__canvas img { display: block; }
+.fah-map__directions { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font-weight: 600; font-size: 14px; }
+.fah-map__directions:hover { text-decoration: underline; }
+.fah-map__directions svg { width: 18px; height: 18px; flex: none; }
+
+.fah-room__subtitle { display: block; margin-top: 8px; font-size: .68em; line-height: 1.3; }
+.fah-room__equipment h4 { margin: 0 0 10px; font: 600 19px/1.35 var(--display); color: var(--navy); }
+.fah-reviews { background: var(--paper); }
+.fah-reviews__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.fah-review { min-width: 0; }
+.fah-review__link { display: flex; flex-direction: column; align-items: stretch; height: 100%; padding: clamp(19px, 2.4vw, 30px); border: 1px solid var(--line); background: #faf7f0; color: var(--ink); }
+.fah-review__link:hover { border-color: var(--copper); }
+.fah-review__meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; }
+.fah-review__meta span { color: var(--copper); font-weight: 600; }
+.fah-review__summary { margin: 16px 0 22px; font: 400 clamp(17px, 1.5vw, 21px)/1.5 var(--display); }
+.fah-review__source { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-size: 14px; color: var(--copper); }
+.fah-review__source svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .fah-reviews__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Compact rhythm across the property page. */
+.fah-section { padding-block: clamp(32px, 4vw, 58px); }
+.fah-head { margin-bottom: clamp(18px, 2.5vw, 30px); }
+.fah-rooms__grid { gap: clamp(18px, 3vw, 40px); }
+.fah-rooms__side { gap: 16px; }
+.fah-allrooms { margin-top: 24px; padding-top: 14px; }
+.fah-area .fah-head--row { display: block; }
+.fah-area .fah-head .fah-lead { max-width: 70ch; margin-top: 10px; }
+.fah-area .fah-area__grid { grid-template-columns: minmax(0, 430px) minmax(0, 520px); gap: clamp(20px, 4vw, 52px); }
+.fah-area .fah-map { position: static; width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: none; }
+.fah-map__top, .fah-map__caption { display: flex; align-items: baseline; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; padding: 8px 12px; font-size: 14px; }
+.fah-map__caption { display: block; font-size: 13px; min-height: 58px; color: var(--ink); }
+.fah-map__caption small { color: var(--muted); font-size: 11px; }
+.fah-map__canvas { overflow: hidden; }
+.fah-map__directions { min-height: 32px; margin-bottom: 0; color: var(--copper); }
+.fah-marker__path { pointer-events: none; }
+.fah-marker > text { font-size: 15px; }
+.fah-marker.is-dim { opacity: .26; pointer-events: none; }
+.fah-area .fah-seg { margin-bottom: 10px; }
+.fah-area .fah-chips { gap: 6px; }
+.fah-area .fah-places { margin-top: 10px; }
+.fah-places button { min-height: 46px; padding-block: 7px; }
+.fah-places__toggle { min-height: 40px; padding: 6px 0; color: var(--copper); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fah-places__toggle[hidden] { display: none; }
+.fah-area .fah-mode .fah-note { margin-top: 7px; }
+.fah-route-picker { display: none; }
+.fah.is-js .fah-route-picker { display: grid; gap: 5px; font-weight: 600; font-size: 14px; }
+.fah-route-picker select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #78978e; border-radius: 8px; background: var(--paper); }
+.fah-area .fah-routes { margin-top: 10px; padding: 16px; }
+.fah-area .fah-route__total { font-size: clamp(34px, 4vw, 49px); }
+.fah-route__sub { margin-bottom: 12px; }
+
+.fah-hotel .fah-stay { margin-block: 18px 22px; }
+.fah-hotel .fah-stay li { padding-block: 12px 8px; }
+.fah-hotel .fah-stay strong { font-size: clamp(24px, 3vw, 39px); }
+.fah-hotel .fah-hotel__head { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 12px 30px; margin-bottom: 18px; }
+.fah-hotel__head .fah-lead, .fah-hotel__online { margin: 0; font: 400 16px/1.55 var(--body); }
+.fah-hotel__online { padding: 2px 0 2px 12px; border-left: 2px solid var(--copper-2); }
+.fah-hotel__photos .fah-zoom { height: auto; aspect-ratio: 16/9; }
+.fah-hotel__photos li > span { margin-top: 6px; }
+.fah-footer { padding-top: clamp(32px, 4vw, 58px); }
+.fah-footer__grid { gap: 20px clamp(26px, 4vw, 60px); padding-bottom: 64px; }
+.fah-footer__logo { width: min(180px, 65%); }
+.fah-footer h2 { margin-bottom: 10px; }
+.fah-footer__lead { margin: 0 0 16px; }
+.fah-contacts { margin-bottom: 16px; }
+.fah-contacts > div { padding-block: 8px; }
+.fah-footer > .fah-city { height: 95px; bottom: 76px; }
+
+@media (max-width: 1020px) {
+  .fah-netheader { min-height: 76px; justify-content: space-between; padding: 12px 25px; }
+  .fah-netlinks, .fah-netbook, .fah-netheader > .fah-langs { display: none; }
+  .fah-netmobile { display: block; }
+  .fah-netmobile summary { cursor: pointer; display: grid; align-content: center; gap: 4px; height: 44px; width: 44px; justify-content: end; }
+  .fah-netmobile summary::-webkit-details-marker { display: none; }
+  .fah-netmobile summary span { width: 23px; height: 2px; background: #171512; }
+  .fah-netmobile nav { position: absolute; inset: 100% 0 auto; padding: 18px 25px; display: grid; gap: 15px; background: #efe8da; border-block: 1px solid #c8c4ba; }
+}
+@media (max-width: 760px) {
+  .fah-area .fah-area__grid, .fah-hotel .fah-hotel__head { grid-template-columns: minmax(0, 1fr); }
+  .fah-area .fah-map { max-width: 350px; margin-inline: auto; }
+  .fah-map__top { padding-block: 4px; }
+  .fah-map__directions { min-height: 42px; }
+  .fah .fah-wrap { padding-inline: 16px; }
+  .fah-rooms__header { align-items: start; flex-direction: column; padding-bottom: 13px; margin-bottom: 12px; }
+  .fah-who { align-items: start; flex-direction: column; }
+  .fah-tabs { scrollbar-width: thin; padding-bottom: 6px; }
+  .fah-tabs::-webkit-scrollbar { display: block; height: 4px; }
+  .fah-hotel .fah-stay { margin-block: 13px 16px; }
+  .fah-hotel .fah-stay li { padding-inline: 0 6px; }
+  .fah-hotel .fah-stay li:nth-child(even) { padding-left: 10px; }
+  .fah-hotel .fah-stay li:nth-child(n+3) { border-top: 1px solid rgba(247,244,238,.16); }
+  .fah-hotel .fah-stay span { font-size: 13px; line-height: 1.35; }
+  .fah-hotel__photos .fah-zoom { aspect-ratio: 4/3; }
+  .fah-hotel__photos li > span { line-height: 1.3; }
+  .fah-footer__logo { width: 95px; }
+  .fah-footer__grid { padding-bottom: 44px; }
+  .fah-review__summary { margin-block: 9px 12px; }
+}
+
+.fah-footer__connect { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 16px 24px; }
+.fah-footer__connect .fah-footer__actions { flex: 1 1 225px; }
+.fah-contact-qr { display: inline-flex; flex: none; flex-direction: column; align-items: center; gap: 8px; color: var(--ivory); font-size: 14px; }
+.fah-contact-qr img { display: block; width: 144px; height: 144px; background: white; }
+.fah-contact-qr span { display: inline-flex; align-items: center; gap: 5px; }
+.fah-contact-qr:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.fah-contact-qr svg { width: 15px; height: 15px; }
+@media (max-width: 520px) {
+  .fah-footer__connect .fah-footer__actions { flex-basis: 100%; }
 }

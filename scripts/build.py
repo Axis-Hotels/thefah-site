@@ -17,7 +17,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote, quote_plus
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -27,8 +27,7 @@ HOTEL_NAME = "the Fah by Axis.Bangkok"
 TH_ADDRESS = "128/10–11 ซอยสีลม 6 ถนนสีลม แขวงสุริยวงศ์ เขตบางรัก กรุงเทพมหานคร 10500"
 SVG_NS = "http://www.w3.org/2000/svg"
 HOTEL_PHOTOS = ["hotel-lounge", "hotel-facade", "hotel-entrance"]
-HERO_PHOTO = "king-red"
-PEEK_PHOTOS = ["suite-bedroom", "king-red", "twin-main"]
+HERO_PHOTO = "suite-bedroom-front"
 
 
 def load(name):
@@ -66,15 +65,6 @@ def logo_parts():
 
     return {k: part(v) for k, v in {"wing": "fah-wing", "word": "fah-wordmark", "rule": "copper-accent",
                                     "axis": "axis-bangkok-endorsement"}.items()}
-
-
-def logo_symbol(full):
-    """Hero copy defines the full logo once as a symbol; the footer reuses it."""
-    body = full.split(">", 1)[1].rsplit("</svg>", 1)[0]
-    head = full.split(">", 1)[0] + ">"
-    defined = head + f'<symbol id="fah-lf" viewBox="180 196 366 340">{body}</symbol><use href="#fah-lf" x="180" y="196" width="366" height="340"/></svg>'
-    reused = head + '<use href="#fah-lf" x="180" y="196" width="366" height="340"/></svg>'
-    return defined, reused
 
 
 def logo_svgs(p):
@@ -149,12 +139,6 @@ def walk_minutes(ll, m):
     return max(1, round(metres(m["hotel"], ll) * m["walk_factor"] / m["metres_per_minute"]))
 
 
-def ring_radius(minutes, m):
-    straight = minutes * m["metres_per_minute"] / m["walk_factor"]
-    metres_per_unit = metres((m["north"], m["west"]), (m["north"], m["east"])) / m["width"]
-    return straight / metres_per_unit
-
-
 # ---------- pieces ----------
 
 ICON = {
@@ -193,14 +177,18 @@ def contacts_list(cfg, t, lang):
     return "".join(f"<div><dt>{e(k)}</dt><dd>{v}</dd></div>" for k, v in rows)
 
 
-def json_ld(cfg, t, base, lang, rooms):
+def google_maps_url(location):
+    return "https://www.google.com/maps/search/?api=1&query=" + quote_plus(",".join(map(str, location)))
+
+
+def json_ld(cfg, t, base, lang, rooms, location):
     url = cfg["site_origin"] + cfg["pages"][lang]
     absolute = base.startswith("http")
     hotel_amenities = ["Free Wi-Fi in the lobby", "Luggage storage", "Security staff", "CCTV",
                        "Parking (THB 300 per day, reservation required)", "Smoke-free rooms",
                        "Designated smoking area", "Contactless check-in", "Online pre-registration"]
     room_amenities = ["Air conditioning", "Free Wi-Fi", "Satellite TV", "Kettle with tea and coffee",
-                      "Hairdryer", "In-room safe", "Telephone", "Slippers", "Luggage rack"]
+                      "Hairdryer", "In-room safe", "Slippers", "Luggage rack"]
     feature = lambda n: {"@type": "LocationFeatureSpecification", "name": n, "value": True}
     places = []
     for r in rooms:
@@ -209,11 +197,12 @@ def json_ld(cfg, t, base, lang, rooms):
             "@type": "HotelRoom", "name": rl["name"], "description": rl["text"],
             "floorSize": {"@type": "QuantitativeValue", "value": r["size"], "unitCode": "MTK"},
             "occupancy": {"@type": "QuantitativeValue", "maxValue": r["guests"]},
-            "bed": [{"@type": "BedDetails", "numberOfBeds": n, "typeOfBed": kind} for n, kind in r["schema_beds"]],
             "amenityFeature": [feature(a) for a in room_amenities + r["schema_amenities"]],
             "url": f"{url}#fah-{r['id']}",
         }
-        if absolute and r["photos"]:
+        if r["schema_beds"]:
+            room["bed"] = [{"@type": "BedDetails", "numberOfBeds": n, "typeOfBed": kind} for n, kind in r["schema_beds"]]
+        if absolute and r["photos"] and not rl.get("photo_note"):
             room["image"] = [f"{base}/img/{s}-1400.jpg" for s in r["photos"][:3]]
         places.append(room)
     data = {
@@ -222,9 +211,9 @@ def json_ld(cfg, t, base, lang, rooms):
         "brand": {"@type": "Brand", "name": "Axis Hotels", "url": cfg["site_origin"]},
         "address": {"@type": "PostalAddress", "streetAddress": "128/10–11 Soi Silom 6, Silom Road, Suriya Wong",
                     "addressLocality": "Bang Rak, Bangkok", "postalCode": "10500", "addressCountry": "TH"},
-        "geo": {"@type": "GeoCoordinates", "latitude": 13.7279866, "longitude": 100.5307883},
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=" + quote_plus(cfg["map_query"]),
-        "checkinTime": "15:00", "checkoutTime": "12:00", "smokingAllowed": False,
+        "geo": {"@type": "GeoCoordinates", "latitude": location[0], "longitude": location[1]},
+        "hasMap": google_maps_url(location),
+        "checkoutTime": "12:00", "smokingAllowed": False,
         "amenityFeature": [feature(a) for a in hotel_amenities],
         "containsPlace": places,
     }
@@ -244,39 +233,44 @@ def json_ld(cfg, t, base, lang, rooms):
 
 # ---------- sections ----------
 
-def section_hero(t, base, lang, logos):
+def section_hero(t, base, lang, hotel_logo, langs_html):
     h = t["hero"]
     b = t["booking"]
     guests = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, 7))
-    photo = img(base, HERO_PHOTO, t["photos"][HERO_PHOTO], "(min-width: 900px) 58vw, 100vw", eager=True)
+    photo = img(base, HERO_PHOTO, t["photos"][HERO_PHOTO], "100vw", eager=True)
+    section_links = "".join(f'<a href="#fah-{key}">{e(t["nav"][key])}</a>' for key in ("rooms", "area", "hotel", "reviews", "contacts"))
     return f'''
-<section class="fah-hero" data-phase="night">
-  <div class="fah-sky" aria-hidden="true"><div class="fah-stars"></div><div class="fah-sun"></div></div>
-  {skyline(7, "fah-city--hero")}
-  <div class="fah-skybar">
-    <div class="fah-wrap fah-dial">
-      <div class="fah-dial__row"><span class="fah-dial__label">{e(h["sky"])}</span><output class="fah-dial__time">--:--</output><span class="fah-dial__phase"></span><button type="button" class="fah-dial__now">{e(h["now"])}</button></div>
-      <input type="range" min="0" max="23.75" step="0.25" value="12" class="fah-dial__range" aria-label="{e(h["drag"])}">
-    </div>
+<section class="fah-cover fah-hero">
+  <div class="fah-netheader">
+    <a href="https://axis-hotels.com/{lang}/bangkok" class="fah-netlogo"><img src="{base}/img/axis-bangkok.png" alt="AXIS.Bangkok"></a>
+    <nav class="fah-netlinks" aria-label="{e(t["menu"])}">{section_links}</nav>
+    <a class="fah-netbook" href="#fah-dates">{e(t["book"])}</a>
+    <div class="fah-langs">{langs_html}</div>
+    <details class="fah-netmobile">
+      <summary aria-label="{e(t["menu"])}"><span></span><span></span><span></span></summary>
+      <nav aria-label="{e(t["menu"])}">{section_links}<a href="#fah-dates">{e(t["book"])}</a><div class="fah-langs">{langs_html}</div></nav>
+    </details>
   </div>
-  <div class="fah-wrap fah-hero__grid">
-    <div class="fah-hero__text">
-      <div class="fah-hero__logo">{logos[0]}</div>
-      <h1>{e(h["title"])}</h1>
-      <p class="fah-hero__lead">{e(h["lead"])}</p>
-    </div>
-    <figure class="fah-hero__photo">
-      <button type="button" class="fah-zoom">{photo}</button>
-    </figure>
-  </div>
-  <div class="fah-wrap fah-hero__bar">
-    <a class="fah-hero__more" href="#fah-rooms">{e(h["rooms_btn"])} {ICON["arrow"]}</a>
+  <div class="fah-hero__bar" id="fah-dates">
     <form class="fah-booking" data-fah-booking novalidate>
       <label><span>{e(b["checkin"])}</span><input type="date" name="checkin" required></label>
       <label><span>{e(b["checkout"])}</span><input type="date" name="checkout" required></label>
       <label class="fah-booking__guests"><span>{e(b["guests"])}</span><select name="guests">{guests}</select></label>
       <button type="submit" class="fah-btn fah-btn--copper">{e(b["cta"])}<small class="fah-booking__nights" aria-live="polite"></small></button>
     </form>
+  </div>
+  <div class="fah-cover__spread">
+    <figure class="fah-cover__visual">
+      <button type="button" class="fah-zoom">{photo}</button>
+      <figcaption>Penthouse Suite</figcaption>
+    </figure>
+    <div class="fah-cover__story">
+      <div class="fah-cover__logo">{hotel_logo}</div>
+      <h1>{e(h["title"])}</h1>
+      <p class="fah-cover__lead">{e(h["lead"])}</p>
+      <p class="fah-welcome">{e(h["welcome"])}</p>
+      <a class="fah-cover__explore" href="#fah-rooms">{e(h["rooms_btn"])}</a>
+    </div>
   </div>
 </section>'''
 
@@ -290,9 +284,6 @@ def section_rooms(t, rooms, base, lang, booking):
     for r in sorted(rooms, key=lambda r: -r["size"]):
         side = 100 * math.sqrt(r["size"] / maxa)
         squares += f'<rect data-room-ref="{r["id"]}" x="2" y="{102 - side:.1f}" width="{side:.1f}" height="{side:.1f}"/>'
-    peek = "".join(
-        f'<li><button type="button" class="fah-zoom">{img(base, s, t["photos"][s], "(min-width: 900px) 18vw, 32vw")}</button></li>'
-        for s in PEEK_PHOTOS)
     tabs, panels = "", ""
     for i, r in enumerate(rooms):
         rl = r[lang]
@@ -317,7 +308,10 @@ def section_rooms(t, rooms, base, lang, booking):
             media = (f'<div class="fah-room__media fah-noimg"><div class="fah-noimg__plan" aria-hidden="true">{doors}</div>'
                      f'<p class="fah-noimg__n">{beds} {e(plural(beds, rt["bedrooms"], lang))} · {e(size)}</p>'
                      f'<p class="fah-noimg__note">{e(rt["no_photos"])}</p></div>')
-        rows = f'<div><dt>{e(rl["inroom_label"])}</dt><dd>{e(rl["inroom"])}</dd></div>'
+        if rl.get("photo_note"):
+            media = f'<figure>{media}<figcaption class="fah-note">{e(rl["photo_note"])}</figcaption></figure>'
+        rows = "".join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>'
+                       for label, value in rl["equipment"])
         if rl.get("outlook"):
             rows += f'<div><dt>{e(rt["outlook"])}</dt><dd>{e(rl["outlook"])}</dd></div>'
         panels += f'''
@@ -325,29 +319,30 @@ def section_rooms(t, rooms, base, lang, booking):
   {media}
   <div class="fah-room__info">
     <div class="fah-room__main">
-      <h3>{e(rl["name"])}</h3>
+      <h3>{e(rl["name"])} <span class="fah-room__subtitle">{e(rl["subtitle"])}</span></h3>
       <p class="fah-room__specs">{e(rl["specs"])}</p>
       <p class="fah-room__text">{e(rl["text"])}</p>
       <a class="fah-btn fah-btn--navy" href="{e(booking + "&room-type=" + str(r["exely_room"]) if booking.startswith("http") and r.get("exely_room") else booking)}" data-fah-book>{e(rt["book_room"])} {ICON["arrow"]}</a>
     </div>
-    <dl class="fah-room__dl">{rows}</dl>
+    <div class="fah-room__equipment">
+      <h4>{e(rt["equipment_title"])}</h4>
+      <dl class="fah-room__dl">{rows}</dl>
+    </div>
   </div>
 </article>'''
     amen = "".join(f"<li>{e(a)}</li>" for a in rt["amenities"])
     return f'''
 <section class="fah-section fah-rooms" id="fah-rooms">
   <div class="fah-wrap">
-    <div class="fah-rooms__intro">
-      <div class="fah-rooms__copy">
-        <p class="fah-kicker">{e(rt["kicker"])}</p>
-        <h2>{e(rt["title"])}</h2>
-        <p class="fah-lead">{e(t["intro"])}</p>
+    <div class="fah-rooms__header">
+      <h2>{e(rt["title"])}</h2>
+      <div class="fah-who" role="group" aria-labelledby="fah-room-fits">
+        <p id="fah-room-fits">{e(rt["who"])}</p>
+        <div class="fah-chips">{fits}</div>
       </div>
-      <ul class="fah-peek">{peek}</ul>
     </div>
     <div class="fah-rooms__grid">
       <aside class="fah-rooms__side">
-        <div class="fah-who"><p>{e(rt["who"])}</p><div class="fah-chips">{fits}</div></div>
         <div class="fah-tabs" role="tablist">{tabs}</div>
         <figure class="fah-scale">
           <svg viewBox="0 0 104 104" aria-hidden="true">{squares}</svg>
@@ -370,16 +365,19 @@ def section_hotel(t, base):
     facts = "".join(f"<li><span>{e(label)}</span><strong>{e(value)}</strong></li>" for value, label in ht["facts"])
     return f'''
 <section class="fah-section fah-hotel" id="fah-hotel">
-  <div class="fah-wrap fah-hotel__head">
-    <div><p class="fah-kicker">{e(ht["kicker"])}</p><h2>{e(ht["title"])}</h2></div>
-    <div><p class="fah-lead">{e(ht["lead"])}</p><p class="fah-hotel__online">{e(ht["online"])}</p></div>
+  <div class="fah-wrap">
+    <h2>{e(ht["title"])}</h2>
+    <ul class="fah-stay">{facts}</ul>
+    <div class="fah-hotel__head">
+      <p class="fah-lead">{e(ht["lead"])}</p>
+      <p class="fah-hotel__online">{e(ht["online"])}</p>
+    </div>
   </div>
-  <ul class="fah-wrap fah-stay">{facts}</ul>
   <ul class="fah-wrap fah-hotel__photos">{photos}</ul>
 </section>'''
 
 
-def section_area(t, places, routes, m, lang, base):
+def section_area(t, places, routes, m, lang, base, map_link):
     at, tt = t["area"], t["transit"]
     cats = ["all"] + [c for c in ["transit", "night", "food", "sight", "shop"] if any(p["cat"] == c for p in places)]
     filters = "".join(f'<button type="button" class="fah-chip{" is-on" if c == "all" else ""}" data-cat="{c}" aria-pressed="{"true" if c == "all" else "false"}">{e(at["filters"][c])}</button>' for c in cats)
@@ -392,30 +390,20 @@ def section_area(t, places, routes, m, lang, base):
         mins.append(mn)
         x, y = project(*p["ll"], m)
         name, note = p[lang]
-        items += (f'<li data-place="{p["id"]}" data-cat="{p["cat"]}"><button type="button">'
+        items += (f'<li data-place="{p["id"]}" data-cat="{p["cat"]}"><button type="button" aria-pressed="false">'
                   f'<span class="fah-place__dot fah-cat-{p["cat"]}" data-n="{i + 1}"></span><span class="fah-place__name">{e(name)}<small>{e(note)}</small></span>'
                   f'<span class="fah-place__min">{mn} {e(t["min"])}</span></button></li>')
         markers += (f'<g class="fah-marker fah-cat-{p["cat"]}" data-place="{p["id"]}" data-cat="{p["cat"]}" transform="translate({x:.1f} {y:.1f})">'
                     f'<line class="fah-marker__path" x1="0" y1="0" x2="{hx - x:.1f}" y2="{hy - y:.1f}"/>'
-                    f'<circle r="11"/><text dy="4">{i + 1}</text>'
-                    f'<g class="fah-marker__label" transform="translate(16 -14)"><rect rx="6" height="28" width="{max(80, len(name) * 8.4 + 56):.0f}"/>'
-                    f'<text x="10" y="19">{e(name)} · {mn} {e(t["min"])}</text></g></g>')
-    rings = "".join(f'<circle class="fah-ring" cx="{hx:.1f}" cy="{hy:.1f}" r="{ring_radius(mn, m):.1f}"/>'
-                    f'<text class="fah-ring__t" x="{hx + ring_radius(mn, m) * 0.707 + 4:.1f}" y="{hy - ring_radius(mn, m) * 0.707:.1f}">{mn} {e(t["min"])}</text>'
-                    for mn in (5, 10, 15))
+                    f'<circle r="14"/><text dy="5">{i + 1}</text></g>')
     hotel_mark = (f'<g class="fah-hotelpin" transform="translate({hx:.1f} {hy:.1f})"><circle class="fah-hotelpin__pulse" r="18"/>'
                   f'<circle r="15"/><path d="M-6 5c2-6 6-9 12-10-3 3-4 6-9 8 3 0 5-1 7-2-3 3-6 4-10 4z" fill="#fff"/></g>')
-    nums = "".join(
-        f'<li><strong>{walk_minutes(by_id[pid]["ll"], m)}<small>{e(t["min"])}</small></strong><span>{e(label)}</span></li>'
-        for pid, label in t["numbers"])
-
     lines, stations = routes["lines"], routes["stations"]
-    buttons, panels = "", ""
+    options, panels = "", ""
     for i, r in enumerate(routes["routes"]):
         name, note = r[lang]
         on = " is-on" if i == 0 else ""
-        buttons += (f'<button type="button" class="fah-dest{on}" data-route-btn="{r["id"]}" data-walk="{r["walk_to"]}" aria-pressed="{"true" if i == 0 else "false"}">'
-                    f'<span>{e(name)}</span><small>≈ {r["minutes"]} {e(t["min"])}</small></button>')
+        options += f'<option value="{e(r["id"])}" data-walk="{e(r["walk_to"])}">{e(name)} · ≈ {r["minutes"]} {e(t["min"])}</option>'
         first = r["legs"][0]
         station_place = by_id[r["walk_to"]]
         wmin = walk_minutes(station_place["ll"], m)
@@ -446,69 +434,45 @@ def section_area(t, places, routes, m, lang, base):
 <section class="fah-section fah-area" id="fah-area">
   <div class="fah-wrap">
     <div class="fah-head fah-head--row">
-      <div><p class="fah-kicker">{e(at["kicker"])}</p><h2>{e(at["title"])}</h2></div>
+      <div><h2>{e(at["title"])}</h2></div>
       <p class="fah-lead">{e(lead)}</p>
     </div>
-    <ul class="fah-numbers">{nums}</ul>
     <div class="fah-area__grid">
       <div class="fah-map">
-        <img src="{base}/img/silom-map.svg" alt="{e(at["map_alt"])}" loading="lazy" width="{W}" height="{H}">
-        <svg class="fah-map__layer" viewBox="{vx} {vy} {W} {H}" aria-hidden="true">{rings}{markers}{hotel_mark}</svg>
-        <p class="fah-map__legend"><span class="fah-map__ring"></span>{e(at["rings"])}<span class="fah-map__line fah-map__line--bts"></span>BTS<span class="fah-map__line fah-map__line--mrt"></span>MRT<span class="fah-map__osm">© OpenStreetMap</span></p>
+        <div class="fah-map__top">
+          <strong>The Fah · Silom Soi 6</strong>
+          <a class="fah-map__directions" href="{e(map_link)}" target="_blank" rel="noopener">{e(at["map_link"])} {ICON["arrow"]}</a>
+        </div>
+        <div class="fah-map__canvas">
+          <img src="{base}/img/silom-map.svg" alt="{e(at["map_alt"])}" loading="lazy" width="{W}" height="{H}">
+          <svg class="fah-map__layer" viewBox="{vx} {vy} {W} {H}" aria-hidden="true">{markers}{hotel_mark}</svg>
+        </div>
+        <div class="fah-map__caption">
+          <p class="fah-map__selected" aria-live="polite" data-place-label="{e(at["selected"])}"></p>
+          <small>© OpenStreetMap</small>
+        </div>
       </div>
       <div class="fah-area__panel">
-        <div class="fah-seg" role="tablist">
-          <button type="button" class="fah-seg__btn is-on" data-mode="walk" role="tab" aria-selected="true">{e(at["mode_walk"])}</button>
-          <button type="button" class="fah-seg__btn" data-mode="transit" role="tab" aria-selected="false">{e(at["mode_transit"])}</button>
+        <div class="fah-seg" role="group" aria-label="{e(at["title"])}">
+          <button type="button" class="fah-seg__btn is-on" data-mode="walk" aria-pressed="true" aria-controls="fah-walk">{e(at["mode_walk"])}</button>
+          <button type="button" class="fah-seg__btn" data-mode="transit" aria-pressed="false" aria-controls="fah-transit">{e(at["mode_transit"])}</button>
         </div>
-        <div class="fah-mode is-on" data-mode-panel="walk">
+        <div class="fah-mode is-on" data-mode-panel="walk" id="fah-walk">
           <div class="fah-chips">{filters}</div>
-          <ol class="fah-places">{items}</ol>
+          <ol class="fah-places" id="fah-places">{items}</ol>
+          <button type="button" class="fah-places__toggle" data-less="{e(at["less"])}" aria-expanded="false" aria-controls="fah-places" hidden>{e(at["more"])}</button>
           <p class="fah-note">{e(at["approx"])}</p>
         </div>
-        <div class="fah-mode" data-mode-panel="transit">
+        <div class="fah-mode" data-mode-panel="transit" id="fah-transit">
           <p class="fah-mode__lead">{e(tt["lead"])}</p>
-          <div class="fah-dests">{buttons}</div>
+          <label class="fah-route-picker">
+            <span>{e(at["destination"])}</span>
+            <select data-route-select>{options}</select>
+          </label>
           <div class="fah-routes">{panels}</div>
         </div>
       </div>
     </div>
-  </div>
-</section>'''
-
-
-def section_request(t, base):
-    rq = t["request"]
-    types = "".join(f'<label class="fah-chip"><input type="radio" name="type" value="{e(v)}"{" checked" if k == "long" else ""}><span>{e(v)}</span></label>'
-                    for k, v in rq["types"].items())
-    return f'''
-<section class="fah-section fah-request" id="fah-request">
-  <div class="fah-wrap fah-request__grid">
-    <div class="fah-request__intro">
-      <p class="fah-kicker">{e(rq["kicker"])}</p>
-      <h2>{e(rq["title"])}</h2>
-      <p class="fah-lead">{e(rq["lead"])}</p>
-      <div class="fah-request__photo">{img(base, "suite-living", t["photos"]["suite-living"], "(min-width: 900px) 30vw, 90vw")}</div>
-    </div>
-    <form class="fah-form" data-fah-request novalidate>
-      <fieldset><legend>{e(rq["type_label"])}</legend><div class="fah-chips">{types}</div></fieldset>
-      <div class="fah-form__row">
-        <label class="fah-field"><input name="name" autocomplete="name" placeholder=" " required><span>{e(rq["name"])}</span></label>
-        <label class="fah-field"><input name="contact" autocomplete="email" placeholder=" " required><span>{e(rq["contact"])}</span></label>
-      </div>
-      <div class="fah-form__row fah-form__row--4">
-        <label class="fah-field"><input type="date" name="checkin" placeholder=" "><span>{e(rq["checkin"])}</span></label>
-        <label class="fah-field"><input type="date" name="checkout" placeholder=" "><span>{e(rq["checkout"])}</span></label>
-        <label class="fah-field"><input type="number" name="guests" min="1" max="60" value="2" placeholder=" "><span>{e(rq["guests"])}</span></label>
-        <label class="fah-field"><input type="number" name="rooms" min="1" max="30" value="1" placeholder=" "><span>{e(rq["rooms"])}</span></label>
-      </div>
-      <label class="fah-field fah-field--area"><textarea name="message" rows="4" placeholder="{e(rq["message_ph"])}"></textarea><span>{e(rq["message"])}</span></label>
-      <p class="fah-form__consent">{e(rq["consent"])}</p>
-      <div class="fah-form__actions">
-        <button type="submit" class="fah-btn fah-btn--copper">{e(rq["submit"])} {ICON["arrow"]}</button>
-        <p class="fah-form__status" role="status" aria-live="polite"></p>
-      </div>
-    </form>
   </div>
 </section>'''
 
@@ -525,56 +489,93 @@ def section_faq(t):
 </section>'''
 
 
-def section_footer(t, cfg, logos, langs_html, map_link):
+def section_footer(t, cfg, logos, langs_html, map_link, base):
+    h = t["hero"]
     c = t["contacts"]
+    line_button = ""
+    if cfg.get("line_url"):
+        line_button = (f'<a class="fah-btn fah-btn--ghost" href="{e(cfg["line_url"])}" target="_blank" rel="noopener">'
+                       f'{e(c["line_btn"])} {ICON["arrow"]}</a>\n          ')
+    qr = ""
+    if cfg.get("contact_qr_url"):
+        qr = f'''<a class="fah-contact-qr" href="{e(cfg["contact_qr_url"])}" target="_blank" rel="noopener">
+          <img src="{base}/img/contacts-qr.png" width="144" height="144" loading="lazy" alt="{e(c["qr_alt"])}">
+          <span>{e(c["qr_label"])} {ICON["arrow"]}</span>
+        </a>'''
     return f'''
 <footer class="fah-footer" id="fah-contacts">
-  <div class="fah-sky fah-sky--night" aria-hidden="true"><div class="fah-stars"></div></div>
+  <div class="fah-sky fah-sky--night" aria-hidden="true"><div class="fah-stars"></div><div class="fah-sun"></div></div>
   <div class="fah-wrap fah-footer__grid">
-    <div class="fah-footer__logo">{logos[2] if len(logos) > 2 else logos[0]}</div>
+    <div class="fah-footer__logo">{logos[0]}</div>
     <div>
-      <p class="fah-kicker">{e(c["kicker"])}</p>
       <h2>{e(c["title"])}</h2>
       <p class="fah-footer__lead">{e(c["lead"])}</p>
       <dl class="fah-contacts">{contacts_list(cfg, t, t["_lang"])}</dl>
-      <div class="fah-footer__actions">
-        {f'<a class="fah-btn fah-btn--copper" href="https://wa.me/{e(cfg["whatsapp"])}" target="_blank" rel="noopener">{e(c["whatsapp_btn"])} {ICON["arrow"]}</a>' if cfg.get("whatsapp") else ""}
-        <a class="fah-btn fah-btn--ghost" href="{e(map_link)}" target="_blank" rel="noopener">{e(c["directions"])} {ICON["arrow"]}</a>
+      <div class="fah-footer__connect">
+        <div class="fah-footer__actions">
+          {f'<a class="fah-btn fah-btn--copper" href="https://wa.me/{e(cfg["whatsapp"])}" target="_blank" rel="noopener">{e(c["whatsapp_btn"])} {ICON["arrow"]}</a>' if cfg.get("whatsapp") else ""}
+          {line_button}<a class="fah-btn fah-btn--ghost" href="{e(map_link)}" target="_blank" rel="noopener">{e(c["directions"])} {ICON["arrow"]}</a>
+        </div>
+        {qr}
       </div>
     </div>
   </div>
   {skyline(23, "fah-city--footer")}
+  <div class="fah-skybar">
+    <div class="fah-wrap fah-dial">
+      <div class="fah-dial__row"><span class="fah-dial__label">{e(h["sky"])}</span><output class="fah-dial__time">--:--</output><span class="fah-dial__phase"></span><button type="button" class="fah-dial__now">{e(h["now"])}</button></div>
+      <input type="range" min="0" max="23.75" step="0.25" value="12" class="fah-dial__range" aria-label="{e(h["drag"])}">
+    </div>
+  </div>
   <div class="fah-footer__bottom"><div class="fah-wrap"><span>© 2026 {HOTEL_NAME}. {e(t["footer"])}</span><span class="fah-langs">{langs_html}</span></div></div>
 </footer>'''
+
+
+def section_reviews(reviews, lang):
+    cards = []
+    for review in reviews["items"]:
+        link = review["url"] + "#:~:text=" + quote(review["anchor"], safe="")
+        source = reviews["link"][lang].format(source=review["source"])
+        cards.append(f'''<li class="fah-review">
+          <a class="fah-review__link" href="{e(link)}" target="_blank" rel="noopener">
+            <span class="fah-review__meta"><strong>{e(review["author"])}</strong><span>{e(review["rating"])}</span></span>
+            <span class="fah-review__summary">{e(review["summary"][lang])}</span>
+            <span class="fah-review__source">{e(source)} {ICON["arrow"]}</span>
+          </a>
+        </li>''')
+    return f'''<section class="fah-section fah-reviews" id="fah-reviews" aria-labelledby="fah-reviews-title">
+      <div class="fah-wrap">
+        <div class="fah-head">
+          <h2 id="fah-reviews-title">{e(reviews["title"][lang])}</h2>
+          <p class="fah-note">{e(reviews["note"][lang])}</p>
+        </div>
+        <ul class="fah-reviews__grid">{"".join(cards)}</ul>
+      </div>
+    </section>'''
 
 
 # ---------- page ----------
 
 def render(lang, cfg, data, assets, base, lang_href, inline=True):
-    texts, rooms, places, routes, m = data
+    texts, rooms, places, routes, m, reviews = data
     css, js, logos = assets
     t = dict(texts[lang], _lang=lang)
-    booking = (cfg.get("booking_url") or "#fah-request").replace("{lang}", lang)
+    booking = (cfg.get("booking_url") or "#fah-contacts").replace("{lang}", lang)
     langs_html = "".join(
         f'<a href="{e(lang_href(l))}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == lang else "")
         + f">{LANG_LABEL[l]}</a>" for l in LANGS)
-    map_q = quote_plus(cfg["map_query"])
-    map_link = f"https://www.google.com/maps/search/?api=1&query={map_q}"
-    fonts = "family=Jost:wght@300;400;500&family=Manrope:wght@400;500;600"
+    map_link = google_maps_url(m["hotel"])
+    fonts = "family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400"
     if lang == "th":
-        fonts += "&family=Kanit:wght@300;400&family=Noto+Sans+Thai:wght@400;500;600"
+        fonts += "&family=Kanit:wght@300;400;600&family=Noto+Sans+Thai:wght@400;500;600"
     root_data = {
         "booking": cfg.get("booking_url", "").replace("{lang}", lang),
         "params": cfg.get("booking_params", {}),
-        "email": cfg.get("email", ""),
-        "lang": lang,
         "nights": t["booking"]["nights"],
-        "rq": {k: t["request"][k] for k in ("sending", "success", "error", "required", "preview")},
-        "subject": f"{HOTEL_NAME} — {t['request']['kicker']}",
     }
-    style_tag = f"<style>{css}</style>" if inline else f'<link rel="stylesheet" href="{base}/fah.css">'
-    script_tag = f"<script>{js}</script>" if inline else f'<script src="{base}/fah.js" defer></script>'
-    ld_tag = json_ld(cfg, t, base, lang, rooms) if inline else ""
+    style_tag = f"<style>{css}</style>" if inline else f'<link rel="stylesheet" href="{base}/fah-v2.css">'
+    script_tag = f"<script>{js}</script>" if inline else f'<script src="{base}/fah-v2.js" defer></script>'
+    ld_tag = json_ld(cfg, t, base, lang, rooms, m["hotel"]) if inline else ""
     return f'''<!-- {HOTEL_NAME} · {lang.upper()} · generated by scripts/build.py, do not edit by hand -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -582,14 +583,14 @@ def render(lang, cfg, data, assets, base, lang_href, inline=True):
 {style_tag}
 <div class="fah fah--{lang}" lang="{lang}" id="fah-top" data-fah='{e(json.dumps(root_data, ensure_ascii=False))}' data-phases='{e(json.dumps(dict(t["hero"]["phases"], now=t["hero"]["now"]), ensure_ascii=False))}'>
 <main>
-{section_hero(t, base, lang, logos)}
+{section_hero(t, base, lang, logos[1], langs_html)}
 {section_rooms(t, rooms, base, lang, booking)}
-{section_area(t, places, routes, m, lang, base)}
+{section_area(t, places, routes, m, lang, base, map_link)}
 {section_hotel(t, base)}
-{section_request(t, base)}
+{section_reviews(reviews, lang)}
 </main>
-{section_footer(t, cfg, logos, langs_html, map_link)}
-<div class="fah-bookbar"><a class="fah-btn fah-btn--copper" href="{e(booking)}" data-fah-book>{e(t["book"])}</a><a class="fah-btn fah-btn--line" href="#fah-request">{e(t["nav"]["request"])}</a></div>
+{section_footer(t, cfg, logos, langs_html, map_link, base)}
+<div class="fah-bookbar"><a class="fah-btn fah-btn--copper" href="{e(booking)}" data-fah-book>{e(t["book"])}</a><a class="fah-btn fah-btn--line" href="#fah-contacts">{e(t["nav"]["contacts"])}</a></div>
 <div class="fah-lightbox" hidden role="dialog" aria-modal="true" aria-label="{e(t["gallery"]["open"])}">
   <img alt=""><p class="fah-lightbox__caption"></p>
   <button type="button" class="fah-lb-close" aria-label="{e(t["close"])}">{ICON["x"]}</button>
@@ -615,7 +616,7 @@ def preview_page(lang, t, snippet, ld=""):
 {hreflang}
 <link rel="icon" href="../logo.svg">
 {ld}
-<style>html,body{{margin:0;background:#F7F4EE}}</style>
+<style>html,body{{margin:0;background:#efe8da}}</style>
 </head>
 <body>
 {snippet}
@@ -636,11 +637,7 @@ def write_tilda_settings(cfg, texts, asset_base, lds):
     origin = cfg["site_origin"]
     head = "\n".join(
         [f'<link rel="alternate" hreflang="{l}" href="{origin}{cfg["pages"][l]}">' for l in LANGS]
-        + [f'<link rel="alternate" hreflang="x-default" href="{origin}{cfg["pages"]["en"]}">']
-        # the Tilda form block under the T123 block only carries requests to e-mail: keep it off screen
-        # from the first paint (fah.js does the same once it loads, for browsers without :has)
-        + ['<style>.t-rec:has(.fah) ~ .t-rec:has(form.t-form){position:absolute!important;left:-10000px!important;'
-           'top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}</style>'])
+        + [f'<link rel="alternate" hreflang="x-default" href="{origin}{cfg["pages"]["en"]}">'])
     names ={"en": "Английская", "ru": "Русская", "th": "Тайская"}
     out = ["# Настройки страниц в Тильде", "",
            "Файл собирается автоматически (`python3 scripts/build.py`). Копируйте значения отсюда в «Настройки страницы».", ""]
@@ -663,22 +660,23 @@ def main():
     css = minify_css((ROOT / "scripts/fah.css").read_text(encoding="utf-8"))
     js = (ROOT / "scripts/fah.js").read_text(encoding="utf-8").strip()
     full, header, standalone = logo_svgs(logo_parts())
-    full_def, full_use = logo_symbol(full)
-    (ROOT / "docs/fah.css").write_text(css + "\n", encoding="utf-8")
-    (ROOT / "docs/fah.js").write_text(js + "\n", encoding="utf-8")
+    (ROOT / "docs/fah-v2.css").write_text(css + "\n", encoding="utf-8")
+    (ROOT / "docs/fah-v2.js").write_text(js + "\n", encoding="utf-8")
     (ROOT / "docs/logo.svg").write_text(standalone, encoding="utf-8")
 
-    slugs = set(HOTEL_PHOTOS) | {HERO_PHOTO} | set(PEEK_PHOTOS) | {"suite-living"} | {s for r in rooms for s in r["photos"]}
+    slugs = set(HOTEL_PHOTOS) | {HERO_PHOTO} | {s for r in rooms for s in r["photos"]}
     problems = [f"missing docs/img/{s}-{w}.jpg" for s in sorted(slugs) for w in (700, 1400)
                 if not (ROOT / f"docs/img/{s}-{w}.jpg").exists()]
     problems += [f"no {l} alt text for {s}" for s in sorted(slugs) for l in LANGS if s not in texts[l]["photos"]]
+    if cfg.get("contact_qr_url") and not (ROOT / "docs/img/contacts-qr.png").is_file():
+        problems.append("missing docs/img/contacts-qr.png")
     if not (ROOT / "docs/img/silom-map.svg").exists():
         problems.append("missing docs/img/silom-map.svg (run scripts/map_base.py)")
     if problems:
         sys.exit("Build stopped:\n  " + "\n  ".join(problems))
 
-    data = (texts, rooms, places, routes, m)
-    assets = (css, js, (full_def, header, full_use))
+    data = (texts, rooms, places, routes, m, load("reviews.json"))
+    assets = (css, js, (full, header))
     lds = {}
     asset_base = cfg.get("asset_base", "").rstrip("/") or "ASSET_BASE_NOT_SET"
     for lang in LANGS:
@@ -688,21 +686,21 @@ def main():
         if tilda_size > 115000:
             sys.exit(f"Build stopped: tilda/thefah-{lang}.html is {tilda_size} chars for Tilda, limit 120000")
         (ROOT / f"tilda/thefah-{lang}.html").write_text(tilda, encoding="utf-8")
-        lds[lang] = json_ld(cfg, texts[lang], asset_base, lang, rooms)
-        snippet = render(lang, cfg, data, assets, "..", lambda l: f"../{l}/", inline=False)
+        lds[lang] = json_ld(cfg, texts[lang], asset_base, lang, rooms, m["hotel"])
+        snippet = render(lang, cfg, data, assets, "..", lambda l: f"../{l}/index.html", inline=False)
         out = ROOT / f"docs/{lang}/index.html"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(preview_page(lang, texts[lang], snippet, json_ld(cfg, texts[lang], "..", lang, rooms)), encoding="utf-8")
+        out.write_text(preview_page(lang, texts[lang], snippet, json_ld(cfg, texts[lang], "..", lang, rooms, m["hotel"])), encoding="utf-8")
         print(f"{lang}: tilda/thefah-{lang}.html {tilda_size} of 120000 chars allowed in Tilda")
 
     write_tilda_settings(cfg, texts, asset_base, lds)
     (ROOT / "docs/index.html").write_text(
         '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
-        '<meta http-equiv="refresh" content="0; url=en/"><a href="en/">The FAH by Axis.Bangkok</a>\n', encoding="utf-8")
+        '<meta http-equiv="refresh" content="0; url=en/index.html"><a href="en/index.html">The FAH by Axis.Bangkok</a>\n', encoding="utf-8")
     (ROOT / "docs/.nojekyll").write_text("", encoding="utf-8")
-    for key, what in (("booking_url", "Exely link: Book buttons lead to the request form for now"),
+    for key, what in (("booking_url", "Exely link: Book buttons lead to contacts until configured"),
                       ("asset_base", "GitHub Pages address: Tilda code has no working photos yet"),
-                      ("email", "request form has no destination outside Tilda"), ("phone", "phone")):
+                      ("email", "contact email"), ("phone", "phone")):
         if not cfg.get(key):
             print(f"  not set: {key} ({what})")
 

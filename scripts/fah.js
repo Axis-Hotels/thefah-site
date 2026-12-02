@@ -39,20 +39,34 @@
   /* ---------- the site's fixed Tilda menu above the page: keep the hero clear of it ---------- */
   function measureSiteMenu() {
     var bottom = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('.tmenu-mobile, .t-menu-base, .t228__maincontainer, .t-menu__wrapper'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('#axis-global-nav, #axis-nav, .tmenu-mobile, .t-menu-base, .t228__maincontainer, .t-menu__wrapper'), function (el) {
       if (root.contains(el)) return;
       var st = getComputedStyle(el);
       if (st.position !== 'fixed' || st.display === 'none' || st.visibility === 'hidden') return;
       var r = el.getBoundingClientRect();
       if (r.top <= 1 && r.height > 0 && r.height < 200) bottom = Math.max(bottom, r.bottom);
     });
+    root.classList.toggle('fah-has-global-nav', bottom > 0);
     root.style.setProperty('--site-menu', Math.round(bottom) + 'px');
+  }
+  var mobileNavigation = $('.fah-netmobile');
+  if (mobileNavigation) {
+    mobileNavigation.addEventListener('click', function (ev) {
+      if (ev.target.closest('a')) mobileNavigation.open = false;
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && mobileNavigation.open) {
+        mobileNavigation.open = false;
+        mobileNavigation.querySelector('summary').focus();
+      }
+    });
   }
   measureSiteMenu();
   window.addEventListener('load', measureSiteMenu);
   window.addEventListener('resize', measureSiteMenu);
 
   /* ---------- sky: Bangkok time, draggable sun ---------- */
+  var skyPanel = $('.fah-footer');
   var KEYS = [
     [0, '#060F1E', '#0E2140', '#1B3358'], [4.8, '#0C1830', '#23335C', '#5A5584'], [6, '#3E5F98', '#C98E98', '#F4C49E'],
     [7.2, '#5E9BD4', '#A8CBEA', '#F3E1C6'], [12, '#3F86CC', '#86BCE8', '#D5E9F7'], [16.5, '#4C86C2', '#A7C4DF', '#F1DDBE'],
@@ -76,19 +90,12 @@
     var a = KEYS[i], b = KEYS[i + 1], t = (h - a[0]) / (b[0] - a[0]);
     var c1 = mix(a[1], b[1], t), c2 = mix(a[2], b[2], t), c3 = mix(a[3], b[3], t);
     var light = (lum(c1) + lum(c2)) / 2 > 0.55;
-    var s = hero.style;
+    var s = skyPanel.style;
     s.setProperty('--sky1', c1); s.setProperty('--sky2', c2); s.setProperty('--sky3', c3);
     var day = h >= 6 && h < 18.6;
     var p = day ? (h - 6) / 12.6 : ((h >= 18.6 ? h - 18.6 : h + 5.4) / 11.4);
     var x = 8 + p * 84, y = 62 - Math.sin(p * Math.PI) * 50;
     s.setProperty('--sun-x', x + '%'); s.setProperty('--sun-y', y + '%');
-    var sunEl = $('.fah-sun'), textBox = $('.fah-hero__text');
-    if (sunEl && textBox && window.innerWidth > 900) {
-      var hr = hero.getBoundingClientRect(), tr = textBox.getBoundingClientRect();
-      var cx = hr.width * x / 100, cy = hr.height * y / 100, pad = 40;
-      sunEl.classList.toggle('is-behind', cx > tr.left - hr.left - pad && cx < tr.right - hr.left + pad &&
-        cy > tr.top - hr.top - pad && cy < tr.bottom - hr.top + pad);
-    } else if (sunEl) sunEl.classList.remove('is-behind');
     s.setProperty('--sun-c', day ? (h < 7.5 || h > 17 ? '#FFC98A' : '#FFF4D6') : '#E9EEF6');
     s.setProperty('--sun-glow', day ? 'rgba(255,214,150,.45)' : 'rgba(233,238,246,.25)');
     s.setProperty('--sun-glow2', day ? 'rgba(255,214,150,.18)' : 'rgba(233,238,246,.08)');
@@ -99,9 +106,8 @@
     s.setProperty('--city', light ? 'rgba(16,40,67,.88)' : mix('#040A15', a[1], 0.25));
     var fg = light ? '#102843' : '#F7F4EE';
     s.setProperty('--hero-fg', fg);
-    if (header) header.style.setProperty('--hero-fg', fg);
-    hero.setAttribute('data-phase', phaseOf(h));
-    hero.setAttribute('data-fg', light ? 'dark' : 'light');
+    skyPanel.setAttribute('data-phase', phaseOf(h));
+    skyPanel.setAttribute('data-fg', light ? 'dark' : 'light');
     var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
     if (mm === 60) { hh = (hh + 1) % 24; mm = 0; }
     timeOut.textContent = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
@@ -112,8 +118,8 @@
   function tick() { if (live) { var h = bangkokHours(); dial.value = h; setSky(h, true); } }
   tick();
   setInterval(tick, 60000);
-  dial.addEventListener('input', function () { live = false; hero.classList.add('is-dragging'); setSky(parseFloat(dial.value), false); });
-  dial.addEventListener('change', function () { hero.classList.remove('is-dragging'); });
+  dial.addEventListener('input', function () { live = false; skyPanel.classList.add('is-dragging'); setSky(parseFloat(dial.value), false); });
+  dial.addEventListener('change', function () { skyPanel.classList.remove('is-dragging'); });
   nowBtn.addEventListener('click', function () { live = true; tick(); });
   window.addEventListener('resize', function () { setSky(parseFloat(dial.value), live); });
 
@@ -151,14 +157,6 @@
   bin.addEventListener('change', syncNights);
   bout.addEventListener('change', syncNights);
   syncNights();
-  var reqForm = $('[data-fah-request]');
-  function toRequest(data) {
-    if (data) {
-      ['checkin', 'checkout', 'guests'].forEach(function (k) { if (data[k] && reqForm.elements[k]) reqForm.elements[k].value = data[k]; });
-    }
-    $('#fah-request').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    setTimeout(function () { reqForm.elements.name.focus({ preventScroll: true }); }, 700);
-  }
   function barData() {
     return { checkin: bin.value, checkout: bout.value, guests: bform.elements.guests.value,
       nights: String(Math.max(1, nightsBetween(bin.value, bout.value))) };
@@ -171,12 +169,13 @@
   bform.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var data = barData();
-    if (cfg.booking) location.href = withDates(cfg.booking, data); else toRequest(data);
+    location.href = cfg.booking ? withDates(cfg.booking, data) : '#fah-contacts';
   });
   $$('[data-fah-book]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
+      if (!cfg.booking) return;
       ev.preventDefault();
-      if (cfg.booking) location.href = withDates(a.getAttribute('href'), barData()); else toRequest();
+      location.href = withDates(a.getAttribute('href'), barData());
     });
   });
 
@@ -260,151 +259,96 @@
     strip.addEventListener('click', function (ev) { if (moved) { ev.stopPropagation(); ev.preventDefault(); moved = false; } }, true);
   });
 
-  /* ---------- neighbourhood map ---------- */
+  /* ---------- neighbourhood map and public transport ---------- */
   var placeItems = $$('[data-place]', $('.fah-places'));
   var markers = $$('.fah-marker');
+  var selectedPlace = $('.fah-map__selected');
+  var placeToggle = $('.fah-places__toggle');
+  var moreLabel = placeToggle.textContent;
+  var allPlaces = false;
+  var activeCategory = 'all';
+  var activePlace;
   function focusPlace(id) {
-    placeItems.forEach(function (li) { li.classList.toggle('is-on', li.getAttribute('data-place') === id); });
-    markers.forEach(function (m) {
-      var on = m.getAttribute('data-place') === id;
-      m.classList.toggle('is-on', on);
-      if (on) m.parentNode.appendChild(m);
+    var place;
+    activePlace = id;
+    placeItems.forEach(function (li) {
+      var on = li.getAttribute('data-place') === id;
+      li.classList.toggle('is-on', on);
+      $('button', li).setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) place = li;
     });
-    var pin = $('.fah-hotelpin'); if (pin) pin.parentNode.appendChild(pin);
+    markers.forEach(function (marker) {
+      var on = marker.getAttribute('data-place') === id;
+      marker.classList.toggle('is-on', on);
+      if (on) marker.parentNode.appendChild(marker);
+    });
+    var pin = $('.fah-hotelpin');
+    if (pin) pin.parentNode.appendChild(pin);
+    if (place) {
+      var name = $('.fah-place__name', place).firstChild.textContent;
+      var time = $('.fah-place__min', place).textContent;
+      selectedPlace.textContent = selectedPlace.getAttribute('data-place-label') + ': ' + name + ' · ' + time;
+    }
+  }
+  function updatePlaces() {
+    var first;
+    placeItems.forEach(function (li, index) {
+      li.hidden = activeCategory === 'all' ? !allPlaces && index >= 4 : li.getAttribute('data-cat') !== activeCategory;
+      if (!li.hidden && !first) first = li;
+    });
+    placeToggle.hidden = activeCategory !== 'all' || placeItems.length <= 4;
+    placeToggle.setAttribute('aria-expanded', allPlaces ? 'true' : 'false');
+    placeToggle.textContent = allPlaces ? placeToggle.getAttribute('data-less') : moreLabel;
+    markers.forEach(function (marker) {
+      var place = placeItems.find(function (li) { return li.getAttribute('data-place') === marker.getAttribute('data-place'); });
+      marker.classList.toggle('is-dim', place && place.hidden);
+    });
+    var currentVisible = placeItems.some(function (li) { return !li.hidden && li.getAttribute('data-place') === activePlace; });
+    if (!currentVisible && first) focusPlace(first.getAttribute('data-place'));
   }
   placeItems.forEach(function (li) {
-    var b = $('button', li), id = li.getAttribute('data-place');
-    b.addEventListener('mouseenter', function () { focusPlace(id); });
-    b.addEventListener('focus', function () { focusPlace(id); });
-    b.addEventListener('click', function () {
-      focusPlace(id);
-      if (window.innerWidth < 900) $('.fah-map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    });
+    $('button', li).addEventListener('click', function () { focusPlace(li.getAttribute('data-place')); });
   });
-  markers.forEach(function (m) {
-    m.addEventListener('mouseenter', function () { focusPlace(m.getAttribute('data-place')); });
-    m.addEventListener('click', function () { focusPlace(m.getAttribute('data-place')); });
+  markers.forEach(function (marker) {
+    marker.addEventListener('click', function () { focusPlace(marker.getAttribute('data-place')); });
   });
+  placeToggle.addEventListener('click', function () { allPlaces = !allPlaces; updatePlaces(); });
   $$('[data-cat]', $('.fah-area .fah-chips')).forEach(function (chip, _, all) {
     chip.addEventListener('click', function () {
-      var cat = chip.getAttribute('data-cat');
-      all.forEach(function (c) { var on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      placeItems.forEach(function (li) { li.hidden = cat !== 'all' && li.getAttribute('data-cat') !== cat; });
-      markers.forEach(function (m) { m.classList.toggle('is-dim', cat !== 'all' && m.getAttribute('data-cat') !== cat); });
-      var first = placeItems.filter(function (li) { return !li.hidden; })[0];
-      if (first) focusPlace(first.getAttribute('data-place'));
-    });
-  });
-  if (placeItems[0]) focusPlace(placeItems[0].getAttribute('data-place'));
-
-  /* ---------- transit planner ---------- */
-  var dests = $$('[data-route-btn]');
-  var routes = $$('[data-route]');
-  dests.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var id = b.getAttribute('data-route-btn');
-      dests.forEach(function (d) { var on = d === b; d.classList.toggle('is-on', on); d.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      routes.forEach(function (r) { r.classList.toggle('is-on', r.getAttribute('data-route') === id); });
-      focusPlace(b.getAttribute('data-walk'));
-    });
-  });
-
-  /* walk / transit switch in the Silom block */
-  var segs = $$('.fah-seg__btn'), modePanels = $$('[data-mode-panel]');
-  segs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var mode = b.getAttribute('data-mode');
-      segs.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      modePanels.forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-mode-panel') === mode); });
-      markers.forEach(function (m) { m.classList.remove('is-dim'); });
-      if (mode === 'transit') {
-        var cur = dests.filter(function (d) { return d.classList.contains('is-on'); })[0] || dests[0];
-        if (cur) focusPlace(cur.getAttribute('data-walk'));
-      } else {
-        var first = placeItems.filter(function (li) { return !li.hidden; })[0];
-        if (first) focusPlace(first.getAttribute('data-place'));
-      }
-    });
-  });
-
-  /* ---------- request form ---------- */
-  var status = $('.fah-form__status');
-  var rq = cfg.rq || {};
-  reqForm.elements.checkin.min = today;
-  reqForm.elements.checkout.min = addDays(today, 1);
-  function setStatus(msg, kind) { status.textContent = msg; status.className = 'fah-form__status' + (kind ? ' is-' + kind : ''); }
-  function tildaForm() {
-    var forms = Array.prototype.slice.call(document.querySelectorAll('form.t-form'));
-    return forms.filter(function (f) { return !root.contains(f); })[0];
-  }
-  /* readable field names for the e-mail the hotel receives */
-  var LABELS = { type: 'Тип запроса', name: 'Имя', contact: 'Контакт', checkin: 'Заезд', checkout: 'Выезд',
-    guests: 'Гости', rooms: 'Номера', message: 'Комментарий', lang: 'Язык страницы', page: 'Страница' };
-  function setField(form, names, value) {
-    for (var i = 0; i < names.length; i++) {
-      var f = form.querySelector('[name="' + names[i] + '"]');
-      if (f) { f.value = value; f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); return; }
-    }
-  }
-  function hideBridge() {
-    var bridge = tildaForm(), rec = bridge && bridge.closest('.t-rec');
-    if (rec) rec.style.cssText = 'position:absolute!important;left:-10000px!important;top:auto!important;width:1px;height:1px;overflow:hidden';
-  }
-  hideBridge();
-  document.addEventListener('DOMContentLoaded', hideBridge);
-  window.addEventListener('load', hideBridge);
-  reqForm.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var el = reqForm.elements, ok = true;
-    ['name', 'contact'].forEach(function (k) {
-      var bad = !el[k].value.trim();
-      el[k].closest('.fah-field').classList.toggle('is-error', bad);
-      if (bad) ok = false;
-    });
-    if (!ok) { setStatus(rq.required, 'err'); return; }
-    var data = {};
-    ['type', 'name', 'contact', 'checkin', 'checkout', 'guests', 'rooms', 'message'].forEach(function (k) { data[k] = el[k] ? el[k].value : ''; });
-    data.lang = cfg.lang; data.page = location.href;
-    var form = tildaForm();
-    if (form) {
-      Array.prototype.slice.call(form.querySelectorAll('[data-fah-added]')).forEach(function (n) { n.parentNode.removeChild(n); });
-      Object.keys(LABELS).forEach(function (k) {
-        if (!data[k]) return;
-        if (form.querySelector('[name="' + k + '"]')) { setField(form, [k], data[k]); return; }
-        var h = document.createElement('input');
-        h.type = 'hidden'; h.name = LABELS[k]; h.value = data[k]; h.setAttribute('data-fah-added', '1');
-        form.appendChild(h);
+      activeCategory = chip.getAttribute('data-cat');
+      all.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      /* standard Tilda fields, in case the form keeps them */
-      setField(form, ['Name', 'name'], data.name);
-      if (/@/.test(data.contact)) setField(form, ['Email', 'email'], data.contact);
-      else setField(form, ['Phone', 'phone', 'tel'], data.contact);
-      setStatus(rq.sending);
-      form.classList.remove('js-send-form-success', 'js-send-form-error');  /* left over from an earlier request */
-      var btn = form.querySelector('[type="submit"]');
-      if (btn) btn.click(); else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-      var tries = 0;
-      var poll = setInterval(function () {
-        tries++;
-        var okBox = form.querySelector('.js-successbox'), errBox = form.querySelector('.js-errorbox-all');
-        var shown = function (n) { return n && n.offsetParent !== null && getComputedStyle(n).display !== 'none'; };
-        /* Tilda marks the form js-send-form-success / js-send-form-error once its server answers */
-        var sent = form.classList.contains('js-send-form-success') || shown(okBox);
-        var failed = form.classList.contains('js-send-form-error') || shown(errBox);
-        if (sent) { clearInterval(poll); setStatus(rq.success, 'ok'); reqForm.reset(); }
-        else if (failed || tries > 40) { clearInterval(poll); setStatus(failed ? rq.error : rq.success, failed ? 'err' : 'ok'); }
-      }, 250);
-      return;
-    }
-    if (cfg.email) {
-      var lines = Object.keys(data).filter(function (k) { return data[k]; }).map(function (k) { return k + ': ' + data[k]; });
-      location.href = 'mailto:' + cfg.email + '?subject=' + encodeURIComponent(cfg.subject || 'Request') + '&body=' + encodeURIComponent(lines.join('\n'));
-      setStatus(rq.success, 'ok');
-      return;
-    }
-    setStatus(rq.preview, 'err');
+      updatePlaces();
+    });
   });
-  $$('.fah-field input').forEach(function (i) { i.addEventListener('input', function () { i.closest('.fah-field').classList.remove('is-error'); }); });
+  updatePlaces();
+
+  var routeSelect = $('[data-route-select]');
+  var routes = $$('[data-route]');
+  function showRoute() {
+    routes.forEach(function (r) { r.classList.toggle('is-on', r.getAttribute('data-route') === routeSelect.value); });
+    markers.forEach(function (marker) { marker.classList.remove('is-dim'); });
+    focusPlace(routeSelect.options[routeSelect.selectedIndex].getAttribute('data-walk'));
+  }
+  routeSelect.addEventListener('change', showRoute);
+
+  var segs = $$('.fah-seg__btn'), modePanels = $$('[data-mode-panel]');
+  segs.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var mode = button.getAttribute('data-mode');
+      segs.forEach(function (b) {
+        var on = b === button;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      modePanels.forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-mode-panel') === mode); });
+      if (mode === 'transit') showRoute();
+      else updatePlaces();
+    });
+  });
 
   /* ---------- lightbox ---------- */
   var box = $('.fah-lightbox'), boxImg = $('img', box), caption = $('.fah-lightbox__caption', box);
@@ -420,7 +364,7 @@
   root.addEventListener('click', function (ev) {
     var btn = ev.target.closest('.fah-zoom');
     if (!btn) return;
-    var group = btn.closest('.fah-track, .fah-strip__track, .fah-peek, .fah-hotel__photos, .fah-hero__photo');
+    var group = btn.closest('.fah-track, .fah-strip__track, .fah-peek, .fah-hotel__photos, .fah-cover__visual');
     var all = $$('.fah-zoom', group);
     items = all.map(function (z) { return $('img', z); });
     lastFocus = btn;
@@ -451,7 +395,7 @@
 
   /* ---------- reveal on scroll, mobile booking bar ---------- */
   if ('IntersectionObserver' in window) {
-    $$('.fah-head, .fah-numbers li, .fah-rooms__grid, .fah-hotel__head, .fah-stay, .fah-hotel__photos, .fah-rooms__intro, .fah-area__grid, .fah-request__grid, .fah-footer__grid')
+    $$('.fah-head, .fah-numbers li, .fah-rooms__grid, .fah-hotel__head, .fah-stay, .fah-hotel__photos, .fah-area__grid, .fah-footer__grid')
       .forEach(function (el) { if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('fah-reveal'); });
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); } });

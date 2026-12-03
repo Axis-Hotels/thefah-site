@@ -9,6 +9,30 @@
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Apply the current copy to previously pasted Tilda blocks during rollout. */
+  var publication = /* TILDA_PAGE_COPY */ null;
+  if (publication && root.closest('#allrecords')) {
+    var copy = publication.languages[root.lang];
+    if (copy) {
+      document.title = copy.title;
+      var lead = $('.fah-cover__lead');
+      if (lead) lead.textContent = copy.lead;
+      var checkin = $('.fah-stay li');
+      if (checkin) {
+        var label = document.createElement('span');
+        var time = document.createElement('strong');
+        label.textContent = copy.checkin[1];
+        time.textContent = copy.checkin[0];
+        checkin.replaceChildren(label, time);
+      }
+    }
+    var contactMap = $('.fah-footer__actions a[href*="google.com/maps"]');
+    if (contactMap && publication.contactMapUrl) contactMap.href = publication.contactMapUrl;
+    var retiredQr = $('.fah-contact-qr');
+    if (retiredQr) retiredQr.remove();
+  }
+
+
   /* ---------- header (optional: on axis-hotels.com the site's Tilda menu is used instead) ---------- */
   var header = $('.fah-header');
   var hero = $('.fah-hero');

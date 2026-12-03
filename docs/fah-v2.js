@@ -9,6 +9,30 @@
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Apply the current copy to previously pasted Tilda blocks during rollout. */
+  var publication = {"languages": {"en": {"title": "Hotel in Silom", "lead": "Walk to the BTS Skytrain, MRT, street food and Silom’s bars. Check in from 15:00 and settle into a clean, cosy room with reliable Wi-Fi for work.", "checkin": ["15:00", "Check-in from"]}, "ru": {"title": "Отель в Силоме", "lead": "До станций BTS и MRT, уличных закусочных и баров Силома легко дойти пешком. Заезд с 15:00. В номерах чисто и уютно, есть стабильный Wi-Fi для работы.", "checkin": ["15:00", "Заезд с"]}, "th": {"title": "โรงแรมในสีลม", "lead": "เดินถึงสถานี BTS และ MRT ร้านอาหารริมทาง และบาร์ในสีลมได้สะดวก เช็กอินได้ตั้งแต่ 15:00 น. พักในห้องสะอาดและอบอุ่น พร้อม Wi-Fi ที่เสถียรสำหรับทำงาน", "checkin": ["15:00 น.", "เช็กอินได้ตั้งแต่"]}}, "contactMapUrl": "https://maps.app.goo.gl/B1QZEiZK7KxkENbh9"};
+  if (publication && root.closest('#allrecords')) {
+    var copy = publication.languages[root.lang];
+    if (copy) {
+      document.title = copy.title;
+      var lead = $('.fah-cover__lead');
+      if (lead) lead.textContent = copy.lead;
+      var checkin = $('.fah-stay li');
+      if (checkin) {
+        var label = document.createElement('span');
+        var time = document.createElement('strong');
+        label.textContent = copy.checkin[1];
+        time.textContent = copy.checkin[0];
+        checkin.replaceChildren(label, time);
+      }
+    }
+    var contactMap = $('.fah-footer__actions a[href*="google.com/maps"]');
+    if (contactMap && publication.contactMapUrl) contactMap.href = publication.contactMapUrl;
+    var retiredQr = $('.fah-contact-qr');
+    if (retiredQr) retiredQr.remove();
+  }
+
+
   /* ---------- header (optional: on axis-hotels.com the site's Tilda menu is used instead) ---------- */
   var header = $('.fah-header');
   var hero = $('.fah-hero');

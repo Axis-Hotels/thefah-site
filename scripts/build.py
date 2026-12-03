@@ -213,7 +213,7 @@ def json_ld(cfg, t, base, lang, rooms, location):
                     "addressLocality": "Bang Rak, Bangkok", "postalCode": "10500", "addressCountry": "TH"},
         "geo": {"@type": "GeoCoordinates", "latitude": location[0], "longitude": location[1]},
         "hasMap": google_maps_url(location),
-        "checkoutTime": "12:00", "smokingAllowed": False,
+        "checkinTime": "15:00", "checkoutTime": "12:00", "smokingAllowed": False,
         "amenityFeature": [feature(a) for a in hotel_amenities],
         "containsPlace": places,
     }
@@ -489,19 +489,13 @@ def section_faq(t):
 </section>'''
 
 
-def section_footer(t, cfg, logos, langs_html, map_link, base):
+def section_footer(t, cfg, logos, langs_html, map_link):
     h = t["hero"]
     c = t["contacts"]
     line_button = ""
     if cfg.get("line_url"):
         line_button = (f'<a class="fah-btn fah-btn--ghost" href="{e(cfg["line_url"])}" target="_blank" rel="noopener">'
                        f'{e(c["line_btn"])} {ICON["arrow"]}</a>\n          ')
-    qr = ""
-    if cfg.get("contact_qr_url"):
-        qr = f'''<a class="fah-contact-qr" href="{e(cfg["contact_qr_url"])}" target="_blank" rel="noopener">
-          <img src="{base}/img/contacts-qr.png" width="144" height="144" loading="lazy" alt="{e(c["qr_alt"])}">
-          <span>{e(c["qr_label"])} {ICON["arrow"]}</span>
-        </a>'''
     return f'''
 <footer class="fah-footer" id="fah-contacts">
   <div class="fah-sky fah-sky--night" aria-hidden="true"><div class="fah-stars"></div><div class="fah-sun"></div></div>
@@ -511,13 +505,10 @@ def section_footer(t, cfg, logos, langs_html, map_link, base):
       <h2>{e(c["title"])}</h2>
       <p class="fah-footer__lead">{e(c["lead"])}</p>
       <dl class="fah-contacts">{contacts_list(cfg, t, t["_lang"])}</dl>
-      <div class="fah-footer__connect">
         <div class="fah-footer__actions">
           {f'<a class="fah-btn fah-btn--copper" href="https://wa.me/{e(cfg["whatsapp"])}" target="_blank" rel="noopener">{e(c["whatsapp_btn"])} {ICON["arrow"]}</a>' if cfg.get("whatsapp") else ""}
-          {line_button}<a class="fah-btn fah-btn--ghost" href="{e(map_link)}" target="_blank" rel="noopener">{e(c["directions"])} {ICON["arrow"]}</a>
+          {line_button}<a class="fah-btn fah-btn--ghost" href="{e(cfg.get("contact_map_url") or map_link)}" target="_blank" rel="noopener">{e(c["directions"])} {ICON["arrow"]}</a>
         </div>
-        {qr}
-      </div>
     </div>
   </div>
   {skyline(23, "fah-city--footer")}
@@ -589,7 +580,7 @@ def render(lang, cfg, data, assets, base, lang_href, inline=True):
 {section_hotel(t, base)}
 {section_reviews(reviews, lang)}
 </main>
-{section_footer(t, cfg, logos, langs_html, map_link, base)}
+{section_footer(t, cfg, logos, langs_html, map_link)}
 <div class="fah-bookbar"><a class="fah-btn fah-btn--copper" href="{e(booking)}" data-fah-book>{e(t["book"])}</a><a class="fah-btn fah-btn--line" href="#fah-contacts">{e(t["nav"]["contacts"])}</a></div>
 <div class="fah-lightbox" hidden role="dialog" aria-modal="true" aria-label="{e(t["gallery"]["open"])}">
   <img alt=""><p class="fah-lightbox__caption"></p>
@@ -659,6 +650,17 @@ def main():
     places, routes, m = load("places.json")["places"], load("routes.json"), load("map.json")
     css = minify_css((ROOT / "scripts/fah.css").read_text(encoding="utf-8"))
     js = (ROOT / "scripts/fah.js").read_text(encoding="utf-8").strip()
+    published_copy = {
+        lang: {
+            "title": text["meta_title"],
+            "lead": text["hero"]["lead"],
+            "checkin": text["hotel"]["facts"][0],
+        }
+        for lang, text in texts.items()
+    }
+    js = js.replace("/* TILDA_PAGE_COPY */ null", json.dumps({
+        "languages": published_copy, "contactMapUrl": cfg.get("contact_map_url", ""),
+    }, ensure_ascii=False))
     full, header, standalone = logo_svgs(logo_parts())
     (ROOT / "docs/fah-v2.css").write_text(css + "\n", encoding="utf-8")
     (ROOT / "docs/fah-v2.js").write_text(js + "\n", encoding="utf-8")
@@ -668,8 +670,6 @@ def main():
     problems = [f"missing docs/img/{s}-{w}.jpg" for s in sorted(slugs) for w in (700, 1400)
                 if not (ROOT / f"docs/img/{s}-{w}.jpg").exists()]
     problems += [f"no {l} alt text for {s}" for s in sorted(slugs) for l in LANGS if s not in texts[l]["photos"]]
-    if cfg.get("contact_qr_url") and not (ROOT / "docs/img/contacts-qr.png").is_file():
-        problems.append("missing docs/img/contacts-qr.png")
     if not (ROOT / "docs/img/silom-map.svg").exists():
         problems.append("missing docs/img/silom-map.svg (run scripts/map_base.py)")
     if problems:

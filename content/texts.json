@@ -1,7 +1,7 @@
 {
   "en": {
     "lang_name": "English",
-    "meta_title": "The Fah by Axis.Bangkok — Hotel in Silom",
+    "meta_title": "Hotel in Silom",
     "meta_description": "The Fah is a hotel on Silom Soi 6 in Bangkok. Clean, cosy rooms within walking distance of Patpong, Lumphini Park, BTS Sala Daeng and MRT Si Lom.",
     "nav": {
       "rooms": "Rooms",
@@ -17,7 +17,7 @@
     "hero": {
       "eyebrow": "Boutique hotel · Bangkok",
       "title": "A cosy hotel in the heart of Bangkok",
-      "lead": "Walk to the BTS Skytrain, MRT, street food and Silom’s bars. Check in anytime and settle into a clean, cosy room with reliable Wi-Fi for work.",
+      "lead": "Walk to the BTS Skytrain, MRT, street food and Silom’s bars. Check in from 15:00 and settle into a clean, cosy room with reliable Wi-Fi for work.",
       "sky": "Sky over Silom",
       "phases": {
         "dawn": "dawn",
@@ -103,8 +103,8 @@
       "lead": "The hotel offers luggage storage, security staff and CCTV. There’s free Wi-Fi in the lobby, and our team can recommend places to eat and things to see in Bangkok. All rooms are smoke-free. A designated smoking area is available.",
       "facts": [
         [
-          "Anytime",
-          "Contactless check-in"
+          "15:00",
+          "Check-in from"
         ],
         [
           "Noon",
@@ -173,8 +173,6 @@
       "lead": "Need help choosing a room, checking your booking details or planning your arrival? We’re happy to help.",
       "whatsapp_btn": "Message us on WhatsApp",
       "address_text": "128/10–11 Soi Silom 6, Silom Road, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
-      "qr_alt": "QR code for The Fah contacts",
-      "qr_label": "Open contact options",
       "line_btn": "Message us on LINE"
     },
     "gallery": {
@@ -221,7 +219,7 @@
   },
   "ru": {
     "lang_name": "Русский",
-    "meta_title": "The Fah by Axis.Bangkok — отель в Силоме",
+    "meta_title": "Отель в Силоме",
     "meta_description": "The Fah — отель на Silom Soi 6 в Бангкоке. Чистые, уютные номера. Пешком до Патпонга, парка Люмпини, BTS Sala Daeng и MRT Si Lom.",
     "nav": {
       "rooms": "Номера",
@@ -237,7 +235,7 @@
     "hero": {
       "eyebrow": "Бутик-отель · Бангкок",
       "title": "Уютный отель в сердце Бангкока",
-      "lead": "До станций BTS и MRT, уличных закусочных и баров Силома легко дойти пешком. Заселяйтесь в любое время. В номерах чисто и уютно, есть стабильный Wi-Fi для работы.",
+      "lead": "До станций BTS и MRT, уличных закусочных и баров Силома легко дойти пешком. Заезд с 15:00. В номерах чисто и уютно, есть стабильный Wi-Fi для работы.",
       "sky": "Небо над Силомом",
       "phases": {
         "dawn": "рассвет",
@@ -325,8 +323,8 @@
       "lead": "В отеле доступны хранение багажа, охрана и видеонаблюдение. В лобби работает бесплатный Wi-Fi. Команда отеля подскажет, где поужинать и что посмотреть в Бангкоке. Все номера для некурящих. Для курения предусмотрено отдельное место.",
       "facts": [
         [
-          "В любое время",
-          "Бесконтактный заезд"
+          "15:00",
+          "Заезд с"
         ],
         [
           "12:00",
@@ -396,8 +394,6 @@
       "lead": "Поможем выбрать номер, уточнить детали бронирования или подготовиться к заезду.",
       "whatsapp_btn": "Написать в WhatsApp",
       "address_text": "128/10–11 Soi Silom 6, Silom Road, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
-      "qr_alt": "QR-код контактов The Fah",
-      "qr_label": "Открыть контакты",
       "line_btn": "Написать в LINE"
     },
     "gallery": {
@@ -444,7 +440,7 @@
   },
   "th": {
     "lang_name": "ไทย",
-    "meta_title": "The Fah by Axis.Bangkok — โรงแรมในสีลม",
+    "meta_title": "โรงแรมในสีลม",
     "meta_description": "โรงแรม The Fah ตั้งอยู่ในซอยสีลม 6 กรุงเทพฯ ห้องพักสะอาดและอบอุ่น เดินถึงพัฒน์พงศ์ สวนลุมพินี BTS ศาลาแดง และ MRT สีลม",
     "nav": {
       "rooms": "ห้องพัก",
@@ -460,7 +456,7 @@
     "hero": {
       "eyebrow": "บูทีคโฮเทล · กรุงเทพฯ",
       "title": "โรงแรมอบอุ่นใจกลางกรุงเทพฯ",
-      "lead": "เดินถึงสถานี BTS และ MRT ร้านอาหารริมทาง และบาร์ในสีลมได้สะดวก เช็กอินได้ทุกเวลา พักในห้องสะอาดและอบอุ่น พร้อม Wi-Fi ที่เสถียรสำหรับทำงาน",
+      "lead": "เดินถึงสถานี BTS และ MRT ร้านอาหารริมทาง และบาร์ในสีลมได้สะดวก เช็กอินได้ตั้งแต่ 15:00 น. พักในห้องสะอาดและอบอุ่น พร้อม Wi-Fi ที่เสถียรสำหรับทำงาน",
       "sky": "ฟ้าเหนือสีลม",
       "phases": {
         "dawn": "รุ่งเช้า",
@@ -546,8 +542,8 @@
       "lead": "โรงแรมมีบริการรับฝากสัมภาระ เจ้าหน้าที่รักษาความปลอดภัย และกล้องวงจรปิด พร้อม Wi-Fi ฟรีในล็อบบี้ สอบถามทีมงานของเราได้หากต้องการคำแนะนำเกี่ยวกับร้านอาหารหรือสถานที่เที่ยวในกรุงเทพฯ ห้องพักทุกห้องปลอดบุหรี่ และมีพื้นที่สูบบุหรี่ที่จัดไว้โดยเฉพาะ",
       "facts": [
         [
-          "ได้ทุกเวลา",
-          "เช็กอินแบบไร้สัมผัส"
+          "15:00 น.",
+          "เช็กอินได้ตั้งแต่"
         ],
         [
           "12:00 น.",
@@ -616,8 +612,6 @@
       "lead": "หากต้องการคำแนะนำในการเลือกห้องพัก สอบถามรายละเอียดการจอง หรือวางแผนการเช็กอิน เรายินดีช่วยเหลือ",
       "whatsapp_btn": "ส่งข้อความทาง WhatsApp",
       "address_text": "128/10–11 ซอยสีลม 6 ถนนสีลม แขวงสุริยวงศ์ เขตบางรัก กรุงเทพมหานคร 10500 ประเทศไทย",
-      "qr_alt": "คิวอาร์โค้ดสำหรับติดต่อ The Fah",
-      "qr_label": "ดูช่องทางติดต่อ",
       "line_btn": "ทักแชตทาง LINE"
     },
     "gallery": {

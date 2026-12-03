@@ -652,7 +652,6 @@ def main():
     js = (ROOT / "scripts/fah.js").read_text(encoding="utf-8").strip()
     published_copy = {
         lang: {
-            "title": text["meta_title"],
             "lead": text["hero"]["lead"],
             "checkin": text["hotel"]["facts"][0],
         }

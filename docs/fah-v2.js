@@ -10,11 +10,10 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Apply the current copy to previously pasted Tilda blocks during rollout. */
-  var publication = {"languages": {"en": {"title": "Hotel in Silom", "lead": "Walk to the BTS Skytrain, MRT, street food and Silom’s bars. Check in from 15:00 and settle into a clean, cosy room with reliable Wi-Fi for work.", "checkin": ["15:00", "Check-in from"]}, "ru": {"title": "Отель в Силоме", "lead": "До станций BTS и MRT, уличных закусочных и баров Силома легко дойти пешком. Заезд с 15:00. В номерах чисто и уютно, есть стабильный Wi-Fi для работы.", "checkin": ["15:00", "Заезд с"]}, "th": {"title": "โรงแรมในสีลม", "lead": "เดินถึงสถานี BTS และ MRT ร้านอาหารริมทาง และบาร์ในสีลมได้สะดวก เช็กอินได้ตั้งแต่ 15:00 น. พักในห้องสะอาดและอบอุ่น พร้อม Wi-Fi ที่เสถียรสำหรับทำงาน", "checkin": ["15:00 น.", "เช็กอินได้ตั้งแต่"]}}, "contactMapUrl": "https://maps.app.goo.gl/B1QZEiZK7KxkENbh9"};
+  var publication = {"languages": {"en": {"lead": "Walk to the BTS Skytrain, MRT, street food and Silom’s bars. Check in from 15:00 and settle into a clean, cosy room with reliable Wi-Fi for work.", "checkin": ["15:00", "Check-in from"]}, "ru": {"lead": "До станций BTS и MRT, уличных закусочных и баров Силома легко дойти пешком. Заезд с 15:00. В номерах чисто и уютно, есть стабильный Wi-Fi для работы.", "checkin": ["15:00", "Заезд с"]}, "th": {"lead": "เดินถึงสถานี BTS และ MRT ร้านอาหารริมทาง และบาร์ในสีลมได้สะดวก เช็กอินได้ตั้งแต่ 15:00 น. พักในห้องสะอาดและอบอุ่น พร้อม Wi-Fi ที่เสถียรสำหรับทำงาน", "checkin": ["15:00 น.", "เช็กอินได้ตั้งแต่"]}}, "contactMapUrl": "https://maps.app.goo.gl/B1QZEiZK7KxkENbh9"};
   if (publication && root.closest('#allrecords')) {
     var copy = publication.languages[root.lang];
     if (copy) {
-      document.title = copy.title;
       var lead = $('.fah-cover__lead');
       if (lead) lead.textContent = copy.lead;
       var checkin = $('.fah-stay li');

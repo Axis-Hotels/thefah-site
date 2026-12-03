@@ -14,7 +14,6 @@
   if (publication && root.closest('#allrecords')) {
     var copy = publication.languages[root.lang];
     if (copy) {
-      document.title = copy.title;
       var lead = $('.fah-cover__lead');
       if (lead) lead.textContent = copy.lead;
       var checkin = $('.fah-stay li');

@@ -28,7 +28,7 @@ SVG_NS = "http://www.w3.org/2000/svg"
 HOTEL_PHOTOS = ["hotel-lounge", "hotel-facade", "hotel-entrance"]
 HERO_PHOTO = "penthouse-photo-30"
 HERO_SIZES = "(max-width: 680px) 100vw, 69vw"
-AXIS_OFFERS = ("cashback", "pets", "family", "long-stay", "early-booking")
+AXIS_OFFERS = ("family", "cashback", "pets", "long-stay", "early-booking")
 
 
 def load(name):
@@ -486,8 +486,7 @@ def section_footer(t, cfg, logos, langs_html, map_link):
 def section_benefits(t, lang, base):
     offers_anchor = "#rec5096805001" if lang == "th" else "#offers"
     offers_url = f"https://axis-hotels.com/{lang}/bangkok{offers_anchor}"
-    loyalty_url = f"https://axis-hotels.com/{lang}/loyalty"
-    offers, loyalty = (t["benefits"][key] for key in ("offers", "loyalty"))
+    offers = t["benefits"]["offers"]
     cards = "".join(
         f'<li>{img(base, f"axis-offer-{lang}-{key}", offers["images"][key], "(max-width: 680px) 85vw, 48vw")}</li>'
         for key in AXIS_OFFERS
@@ -507,14 +506,6 @@ def section_benefits(t, lang, base):
       </div>
       <ul class="fah-offers__track" id="fah-offers-track" aria-labelledby="fah-offers-title" tabindex="0">{cards}</ul>
       <a class="fah-offers__link" href="{e(offers_url)}">{e(offers["button"])} {ICON["arrow"]}</a>
-    </div>
-  </section>
-  <section class="fah-loyalty" id="fah-loyalty" aria-labelledby="fah-loyalty-title">
-    {img(base, "axis-loyalty", "", "100vw", "fah-loyalty__image")}
-    <div class="fah-wrap fah-loyalty__content">
-      <h2 id="fah-loyalty-title">{e(loyalty["title"])}</h2>
-      <p>{e(loyalty["text"])}</p>
-      <a class="fah-loyalty__button" href="{e(loyalty_url)}">{e(loyalty["button"])}</a>
     </div>
   </section>
 </div>'''
@@ -679,7 +670,7 @@ def main():
     slugs = set(HOTEL_PHOTOS) | {HERO_PHOTO} | {s for r in rooms for s in r["photos"]}
     problems = [f"missing docs/img/{s}-{w}.jpg" for s in sorted(slugs) for w in (700, 1400)
                 if not (ROOT / f"docs/img/{s}-{w}.jpg").exists()]
-    benefit_slugs = {"axis-loyalty"} | {f"axis-offer-{lang}-{key}" for lang in LANGS for key in AXIS_OFFERS}
+    benefit_slugs = {f"axis-offer-{lang}-{key}" for lang in LANGS for key in AXIS_OFFERS}
     problems += [f"missing docs/img/{s}-{w}.jpg" for s in sorted(benefit_slugs) for w in (700, 1400)
                  if not (ROOT / f"docs/img/{s}-{w}.jpg").exists()]
     problems += [f"no {l} alt text for {s}" for s in sorted(slugs) for l in LANGS if s not in texts[l]["photos"]]

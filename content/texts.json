@@ -300,8 +300,8 @@
     },
     "benefits": {
       "offers": {
-        "title": "AXIS Bangkok offers",
-        "text": "Explore offers from across the network and check the terms for your chosen hotel. Children under 3 stay free at The Fah.",
+        "title": "the Fah by Axis.Bangkok offers",
+        "text": "Children under 3 stay free at The Fah. Terms for other AXIS Bangkok offers vary by hotel.",
         "button": "All AXIS offers",
         "previous": "Previous offer",
         "next": "Next offer",
@@ -312,11 +312,6 @@
           "long-stay": "Up to 20% off stays of 28 nights or more",
           "early-booking": "Special rates for bookings made at least 30 days before arrival"
         }
-      },
-      "loyalty": {
-        "title": "AXIS loyalty program",
-        "text": "Learn how to earn points on your stays and use them on future trips. Find membership terms and sign-up on the program page.",
-        "button": "Register"
       }
     }
   },
@@ -624,8 +619,8 @@
     },
     "benefits": {
       "offers": {
-        "title": "Акции AXIS Bangkok",
-        "text": "Выберите предложение сети и проверьте условия для выбранного отеля. В The Fah дети до 3 лет проживают бесплатно.",
+        "title": "Акции the Fah by Axis.Bangkok",
+        "text": "В The Fah дети до 3 лет проживают бесплатно. Условия других предложений AXIS Bangkok зависят от отеля.",
         "button": "Все акции AXIS",
         "previous": "Предыдущая акция",
         "next": "Следующая акция",
@@ -636,11 +631,6 @@
           "long-stay": "Специальный тариф на проживание от 28 ночей, скидка до 20%",
           "early-booking": "Специальный тариф при бронировании минимум за 30 дней до заезда"
         }
-      },
-      "loyalty": {
-        "title": "Программа лояльности AXIS",
-        "text": "Узнайте, как копить баллы за проживание и использовать их в следующих поездках. Условия и регистрация доступны на странице программы.",
-        "button": "Зарегистрироваться"
       }
     }
   },
@@ -945,8 +935,8 @@
     },
     "benefits": {
       "offers": {
-        "title": "โปรโมชั่น AXIS Bangkok",
-        "text": "ดูข้อเสนอของเครือและตรวจสอบเงื่อนไขของโรงแรมที่เลือก เด็กอายุต่ำกว่า 3 ปีเข้าพักฟรีที่ The Fah",
+        "title": "โปรโมชั่น the Fah by Axis.Bangkok",
+        "text": "เด็กอายุต่ำกว่า 3 ปีเข้าพักฟรีที่ The Fah ข้อเสนออื่น ๆ ของ AXIS Bangkok มีเงื่อนไขแตกต่างกันตามโรงแรม",
         "button": "ดูโปรโมชั่นทั้งหมด",
         "previous": "โปรโมชั่นก่อนหน้า",
         "next": "โปรโมชั่นถัดไป",
@@ -957,11 +947,6 @@
           "long-stay": "ส่วนลดสูงสุด 20% เมื่อเข้าพัก 28 คืนขึ้นไป",
           "early-booking": "ราคาพิเศษเมื่อจองล่วงหน้าอย่างน้อย 30 วัน"
         }
-      },
-      "loyalty": {
-        "title": "โปรแกรมสมาชิก AXIS",
-        "text": "ดูวิธีสะสมคะแนนจากการเข้าพักและใช้คะแนนในการเดินทางครั้งถัดไป อ่านเงื่อนไขและสมัครได้ที่หน้าโปรแกรมสมาชิก",
-        "button": "สมัครสมาชิก"
       }
     }
   }

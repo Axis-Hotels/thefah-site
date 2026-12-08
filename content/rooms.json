@@ -333,7 +333,10 @@
       "penthouse-photo-35",
       "penthouse-photo-32",
       "penthouse-photo-36",
-      "penthouse-photo-02"
+      "penthouse-photo-02",
+      "penthouse-photo-20",
+      "penthouse-photo-28",
+      "penthouse-photo-29"
     ],
     "en": {
       "name": "Penthouse Suite",
@@ -432,17 +435,13 @@
     "fits": [
       "family"
     ],
-    "photos": [
-      "penthouse-photo-28",
-      "penthouse-photo-20"
-    ],
+    "photos": [],
     "en": {
       "name": "Two-bedroom Deluxe",
-      "specs": "32 m² · Up to 4 guests · 2 bedrooms",
-      "text": "Two bedrooms across 32 m², connected by an internal door. Put the children to bed in one room and carry on with your evening in the other.",
+      "specs": "32 m² · Up to 4 guests",
+      "text": "For families of up to four, we combine two Deluxe Doubles or a Deluxe Double and a Deluxe Twin. Together they give you 32 m², with separate rooms for children and adults.",
       "outlook": "",
-      "photo_note": "Photos show the Penthouse Suite bedroom",
-      "subtitle": "two connecting bedrooms for up to 4 guests",
+      "subtitle": "a two-room family stay",
       "equipment": [
         [
           "In each room",
@@ -456,15 +455,15 @@
           "Essentials",
           "Safe and hairdryer."
         ]
-      ]
+      ],
+      "tab_name": "Two-room family stay"
     },
     "ru": {
       "name": "Two-bedroom Deluxe",
-      "specs": "32 м² · до 4 гостей · 2 спальни",
-      "text": "Две спальни на 32 м², соединённые внутренней дверью. Особенно удобно для семьи с детьми: можно уложить ребёнка в одной комнате и продолжить вечер в другой.",
+      "specs": "32 м² · до 4 гостей",
+      "text": "Семейный номер площадью 32 м² складывается из двух смежных номеров. Это могут быть два Deluxe Double или Deluxe Double и Deluxe Twin. Здесь могут остановиться до четырёх гостей. У взрослых и детей будет своя комната.",
       "outlook": "",
-      "photo_note": "На фото спальня Penthouse Suite",
-      "subtitle": "две смежные спальни до 4 гостей",
+      "subtitle": "семейный номер с двумя комнатами",
       "equipment": [
         [
           "В каждой комнате",
@@ -478,15 +477,15 @@
           "Под рукой",
           "Сейф и фен."
         ]
-      ]
+      ],
+      "tab_name": "Семейный с двумя комнатами"
     },
     "th": {
       "name": "Two-bedroom Deluxe",
-      "specs": "32 ตร.ม. · สูงสุด 4 ท่าน · 2 ห้องนอน",
-      "text": "พื้นที่ 32 ตร.ม. มีสองห้องนอนเชื่อมถึงกันด้วยประตูด้านใน เหมาะกับครอบครัวที่ให้เด็กเข้านอนในห้องหนึ่งและใช้เวลาในอีกห้องหนึ่ง",
+      "specs": "32 ตร.ม. · สูงสุด 4 ท่าน",
+      "text": "สำหรับครอบครัวไม่เกิน 4 ท่าน เราจัดห้อง Deluxe Double สองห้อง หรือห้อง Deluxe Double คู่กับ Deluxe Twin พื้นที่รวม 32 ตร.ม. ให้เด็กและผู้ใหญ่มีพื้นที่พักผ่อนแยกกัน",
       "outlook": "",
-      "photo_note": "ภาพถ่ายเป็นห้องนอนของ Penthouse Suite",
-      "subtitle": "สองห้องนอนเชื่อมถึงกัน รองรับสูงสุด 4 คน",
+      "subtitle": "ห้องพักครอบครัวแบบ 2 ห้อง",
       "equipment": [
         [
           "ภายในแต่ละห้อง",
@@ -500,12 +499,13 @@
           "ของใช้ในห้อง",
           "ตู้เซฟและไดร์เป่าผม"
         ]
-      ]
+      ],
+      "tab_name": "ห้องพักครอบครัวแบบ 2 ห้อง"
     },
     "schema_beds": [],
     "schema_amenities": [
       "Minibar or refrigerator",
-      "Two bedrooms"
+      "Two connecting rooms"
     ],
     "exely_room": 5085025
   },
@@ -517,17 +517,13 @@
     "fits": [
       "family"
     ],
-    "photos": [
-      "suite-bedroom",
-      "penthouse-photo-29"
-    ],
+    "photos": [],
     "en": {
       "name": "Three-bedroom Deluxe",
-      "specs": "46 m² · Up to 6 guests · 3 bedrooms",
-      "text": "46 m² for a large family or a group of friends. Three bedrooms let you stay together and keep your own schedules, whether you’re up early for coffee or out late in Silom.",
+      "specs": "46 m² · Up to 6 guests",
+      "text": "For larger families, we combine a Deluxe Twin, a Deluxe Double and a Standard Double into a 46 m² family stay. Up to six guests can stay close and still unwind at their own pace.",
       "outlook": "",
-      "photo_note": "Photos show the Penthouse Suite bedroom",
-      "subtitle": "three connecting bedrooms for up to 6 guests",
+      "subtitle": "a three-room family stay",
       "equipment": [
         [
           "In each room",
@@ -541,15 +537,15 @@
           "Essentials",
           "Safe and hairdryer."
         ]
-      ]
+      ],
+      "tab_name": "Three-room family stay"
     },
     "ru": {
       "name": "Three-bedroom Deluxe",
-      "specs": "46 м² · до 6 гостей · 3 спальни",
-      "text": "46 м² для большой семьи или компании друзей. Три спальни позволяют поселиться вместе, даже если у всех разное расписание: кто-то любит рано вставать и идти за кофе, а кто-то возвращается поздно после вечера в Силоме.",
+      "specs": "46 м² · до 6 гостей",
+      "text": "Для большой семьи мы объединяем Deluxe Twin, Deluxe Double и Standard Double в семейный номер площадью 46 м². В трёх комнатах могут разместиться до шести гостей. Удобно для тех, кто хочет отдыхать рядом и сохранить свой ритм.",
       "outlook": "",
-      "photo_note": "На фото спальня Penthouse Suite",
-      "subtitle": "три смежные спальни до 6 гостей",
+      "subtitle": "семейный номер с тремя комнатами",
       "equipment": [
         [
           "В каждой комнате",
@@ -563,15 +559,15 @@
           "Под рукой",
           "Сейф и фен."
         ]
-      ]
+      ],
+      "tab_name": "Семейный с тремя комнатами"
     },
     "th": {
       "name": "Three-bedroom Deluxe",
-      "specs": "46 ตร.ม. · สูงสุด 6 ท่าน · 3 ห้องนอน",
-      "text": "พื้นที่ 46 ตร.ม. สำหรับครอบครัวใหญ่หรือกลุ่มเพื่อน สามห้องนอนช่วยให้พักด้วยกันได้แม้แต่ละคนจะมีแผนต่างกัน ทั้งคนที่ตื่นเช้าไปจิบกาแฟและคนที่กลับดึกจากสีลม",
+      "specs": "46 ตร.ม. · สูงสุด 6 ท่าน",
+      "text": "สำหรับครอบครัวใหญ่ เรารวมห้อง Deluxe Twin, Deluxe Double และ Standard Double ให้เป็นห้องพักครอบครัวพื้นที่รวม 46 ตร.ม. รองรับได้ถึง 6 ท่าน ให้ทุกคนได้พักใกล้กันและพักผ่อนตามสบาย",
       "outlook": "",
-      "photo_note": "ภาพถ่ายเป็นห้องนอนของ Penthouse Suite",
-      "subtitle": "สามห้องนอนเชื่อมถึงกัน รองรับสูงสุด 6 คน",
+      "subtitle": "ห้องพักครอบครัวแบบ 3 ห้อง",
       "equipment": [
         [
           "ภายในแต่ละห้อง",
@@ -585,12 +581,13 @@
           "ของใช้ในห้อง",
           "ตู้เซฟและไดร์เป่าผม"
         ]
-      ]
+      ],
+      "tab_name": "ห้องพักครอบครัวแบบ 3 ห้อง"
     },
     "schema_beds": [],
     "schema_amenities": [
       "Minibar or refrigerator",
-      "Three bedrooms"
+      "Three connecting rooms"
     ],
     "exely_room": 5085027
   }

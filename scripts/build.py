@@ -300,7 +300,7 @@ def section_rooms(t, rooms, base, lang, booking):
         size = f'{fmt_size(r["size"], lang)} {rt["sqm"]}'
         guests = rt["guests"].replace("{n}", str(r["guests"]))
         tabs += (f'<button type="button" class="fah-tab{" is-on" if i == 0 else ""}" data-room-tab="{r["id"]}" aria-selected="{"true" if i == 0 else "false"}" role="tab" '
-                 f'data-fits="{" ".join(r["fits"])}"><span class="fah-tab__n">{i + 1:02d}</span><span class="fah-tab__name">{e(rl["name"])}</span>'
+                 f'data-fits="{" ".join(r["fits"])}"><span class="fah-tab__n">{i + 1:02d}</span><span class="fah-tab__name">{e(rl.get("tab_name", rl["name"]))}</span>'
                  f'<span class="fah-tab__meta">{e(size)} · {e(guests)}</span><span class="fah-tab__match">{e(rt["match"])}</span></button>')
         n = len(r["photos"])
         if n:
@@ -309,6 +309,8 @@ def section_rooms(t, rooms, base, lang, booking):
                      f'<button type="button" class="fah-nav fah-prev" aria-label="{e(t["gallery"]["prev"])}">{ICON["l"]}</button>'
                      f'<button type="button" class="fah-nav fah-next" aria-label="{e(t["gallery"]["next"])}">{ICON["r"]}</button>'
                      f'<span class="fah-count">1 / {n}</span></div>')
+        elif rl.get("tab_name"):
+            media = ""
         else:
             beds = r.get("bedrooms", 1)
             doors = "".join("<i></i>" for _ in range(beds))
@@ -317,14 +319,15 @@ def section_rooms(t, rooms, base, lang, booking):
                      f'<p class="fah-noimg__note">{e(rt["no_photos"])}</p></div>')
         if rl.get("photo_note"):
             media = f'<figure>{media}<figcaption class="fah-note">{e(rl["photo_note"])}</figcaption></figure>'
+        if media:
+            media = f"  {media}\n"
         rows = "".join(f'<div><dt>{e(label)}</dt><dd>{e(value)}</dd></div>'
                        for label, value in rl["equipment"])
         if rl.get("outlook"):
             rows += f'<div><dt>{e(rt["outlook"])}</dt><dd>{e(rl["outlook"])}</dd></div>'
         panels += f'''
 <article class="fah-room{" is-on" if i == 0 else ""}" data-room="{r["id"]}" id="fah-{r["id"]}" role="tabpanel">
-  {media}
-  <div class="fah-room__info">
+{media}  <div class="fah-room__info">
     <div class="fah-room__main">
       <h3>{e(rl["name"])} <span class="fah-room__subtitle">{e(rl["subtitle"])}</span></h3>
       <p class="fah-room__specs">{e(rl["specs"])}</p>
@@ -666,6 +669,10 @@ def main():
             "roomSlides": {
                 room["id"]: room_slides(text, room["photos"], asset_base)
                 for room in rooms if room["photos"]
+            },
+            "connectingRooms": {
+                room["id"]: {key: room[lang][key] for key in ("tab_name", "text", "specs", "subtitle")}
+                for room in rooms if room[lang].get("tab_name")
             },
         }
         for lang, text in texts.items()

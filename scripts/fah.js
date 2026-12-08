@@ -19,9 +19,18 @@
       var cover = $('.fah-cover__visual .fah-zoom');
       if (cover) cover.innerHTML = copy.heroImage;
       $$('[data-room]').forEach(function (room) {
-        var slides = copy.roomSlides[room.dataset.room];
+        var id = room.dataset.room;
+        var slides = copy.roomSlides[id];
         var track = $('.fah-track', room);
         if (slides && track) track.innerHTML = slides;
+        var connecting = copy.connectingRooms[id];
+        if (!connecting) return;
+        var media = $('.fah-room__media', room);
+        if (media) (media.closest('figure') || media).remove();
+        $('.fah-room__subtitle', room).textContent = connecting.subtitle;
+        $('.fah-room__text', room).textContent = connecting.text;
+        $('.fah-room__specs', room).textContent = connecting.specs;
+        $('[data-room-tab="' + id + '"] .fah-tab__name').textContent = connecting.tab_name;
       });
       var checkin = $('.fah-stay li');
       if (checkin) {
@@ -224,6 +233,7 @@
 
   /* ---------- galleries (rooms) ---------- */
   function gallery(box) {
+    if (!box) return function () {};
     var track = $('.fah-track', box), prev = $('.fah-prev', box), next = $('.fah-next', box), count = $('.fah-count', box);
     if (!track) return function () {};
     var total = track.children.length;

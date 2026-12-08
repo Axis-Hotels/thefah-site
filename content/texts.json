@@ -214,7 +214,24 @@
       "fah-suite-screen": "Penthouse bedroom with a carved white screen",
       "fah-room-red": "Double bed beside the window, with a red cushion and patterned wallpaper",
       "fah-twin-window": "Two single beds beside a window in the Deluxe Twin",
-      "suite-bedroom-front": "Penthouse Suite bedroom with a double bed between two windows"
+      "suite-bedroom-front": "Penthouse Suite bedroom with a double bed between two windows",
+      "standard-double-photo-12": "Standard Double: Bed and entryway",
+      "standard-double-photo-17": "Standard Double: Bed and dressing table",
+      "standard-double-photo-01": "Standard Double: TV and bathroom entrance",
+      "standard-double-photo-13": "Standard Double: Bathroom",
+      "deluxe-twin-0091": "Deluxe Twin: Two separate beds",
+      "deluxe-twin-0094": "Deluxe Twin: Beds by the window and TV",
+      "deluxe-twin-0106": "Deluxe Twin: Table with kettle and TV",
+      "deluxe-twin-0111": "Deluxe Twin: Bathroom",
+      "deluxe-double-0145": "Deluxe Double: Bedroom with a large window",
+      "deluxe-double-0117": "Deluxe Double: Room variant with a feature wall",
+      "deluxe-double-0164": "Deluxe Double: Table by the window and TV",
+      "deluxe-double-0152": "Deluxe Double: Bathroom",
+      "penthouse-photo-15": "Penthouse Suite: Bed and wide view of the bedroom",
+      "penthouse-photo-30": "Penthouse Suite: Bed between two windows",
+      "penthouse-photo-40": "Penthouse Suite: Living area and bedroom",
+      "penthouse-photo-08": "Penthouse Suite: Kitchen",
+      "penthouse-photo-21": "Penthouse Suite: Bathroom"
     }
   },
   "ru": {
@@ -435,7 +452,24 @@
       "fah-suite-screen": "Спальня пентхауса с резной белой перегородкой",
       "fah-room-red": "Кровать у окна, красная подушка и узорчатая стена за изголовьем",
       "fah-twin-window": "Две отдельные кровати у окна в Deluxe Twin",
-      "suite-bedroom-front": "Спальня Penthouse Suite с двуспальной кроватью между двумя окнами"
+      "suite-bedroom-front": "Спальня Penthouse Suite с двуспальной кроватью между двумя окнами",
+      "standard-double-photo-12": "Standard Double: Кровать и прихожая",
+      "standard-double-photo-17": "Standard Double: Кровать и туалетный столик",
+      "standard-double-photo-01": "Standard Double: Телевизор и вход в ванную",
+      "standard-double-photo-13": "Standard Double: Ванная комната",
+      "deluxe-twin-0091": "Deluxe Twin: Две отдельные кровати",
+      "deluxe-twin-0094": "Deluxe Twin: Кровати у окна и телевизор",
+      "deluxe-twin-0106": "Deluxe Twin: Столик с чайником и телевизор",
+      "deluxe-twin-0111": "Deluxe Twin: Ванная комната",
+      "deluxe-double-0145": "Deluxe Double: Спальня с большим окном",
+      "deluxe-double-0117": "Deluxe Double: Вариант оформления с акцентной стеной",
+      "deluxe-double-0164": "Deluxe Double: Столик у окна и телевизор",
+      "deluxe-double-0152": "Deluxe Double: Ванная комната",
+      "penthouse-photo-15": "Penthouse Suite: Кровать и общий вид спальни",
+      "penthouse-photo-30": "Penthouse Suite: Кровать между двумя окнами",
+      "penthouse-photo-40": "Penthouse Suite: Гостиная и спальня",
+      "penthouse-photo-08": "Penthouse Suite: Кухня",
+      "penthouse-photo-21": "Penthouse Suite: Ванная комната"
     }
   },
   "th": {
@@ -653,7 +687,24 @@
       "fah-suite-screen": "ห้องนอนเพนต์เฮาส์พร้อมฉากกั้นสีขาวฉลุลาย",
       "fah-room-red": "เตียงคู่ริมหน้าต่าง หมอนอิงสีแดง และวอลเปเปอร์ลายดอก",
       "fah-twin-window": "เตียงเดี่ยวสองเตียงข้างหน้าต่างในห้อง Deluxe Twin",
-      "suite-bedroom-front": "ห้องนอน Penthouse Suite พร้อมเตียงคู่ระหว่างหน้าต่างสองบาน"
+      "suite-bedroom-front": "ห้องนอน Penthouse Suite พร้อมเตียงคู่ระหว่างหน้าต่างสองบาน",
+      "standard-double-photo-12": "Standard Double: เตียงและทางเข้าห้อง",
+      "standard-double-photo-17": "Standard Double: เตียงและโต๊ะเครื่องแป้ง",
+      "standard-double-photo-01": "Standard Double: ทีวีและทางเข้าห้องน้ำ",
+      "standard-double-photo-13": "Standard Double: ห้องน้ำ",
+      "deluxe-twin-0091": "Deluxe Twin: เตียงเดี่ยวสองเตียง",
+      "deluxe-twin-0094": "Deluxe Twin: เตียงริมหน้าต่างและทีวี",
+      "deluxe-twin-0106": "Deluxe Twin: โต๊ะพร้อมกาต้มน้ำและทีวี",
+      "deluxe-twin-0111": "Deluxe Twin: ห้องน้ำ",
+      "deluxe-double-0145": "Deluxe Double: ห้องนอนพร้อมหน้าต่างบานใหญ่",
+      "deluxe-double-0117": "Deluxe Double: ห้องอีกแบบพร้อมผนังตกแต่ง",
+      "deluxe-double-0164": "Deluxe Double: โต๊ะริมหน้าต่างและทีวี",
+      "deluxe-double-0152": "Deluxe Double: ห้องน้ำ",
+      "penthouse-photo-15": "Penthouse Suite: เตียงและภาพมุมกว้างของห้องนอน",
+      "penthouse-photo-30": "Penthouse Suite: เตียงระหว่างหน้าต่างสองบาน",
+      "penthouse-photo-40": "Penthouse Suite: ห้องนั่งเล่นและห้องนอน",
+      "penthouse-photo-08": "Penthouse Suite: ห้องครัว",
+      "penthouse-photo-21": "Penthouse Suite: ห้องน้ำ"
     }
   }
 }

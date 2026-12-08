@@ -27,7 +27,9 @@ HOTEL_NAME = "the Fah by Axis.Bangkok"
 TH_ADDRESS = "128/10–11 ซอยสีลม 6 ถนนสีลม แขวงสุริยวงศ์ เขตบางรัก กรุงเทพมหานคร 10500"
 SVG_NS = "http://www.w3.org/2000/svg"
 HOTEL_PHOTOS = ["hotel-lounge", "hotel-facade", "hotel-entrance"]
-HERO_PHOTO = "suite-bedroom-front"
+HERO_PHOTO = "penthouse-photo-30"
+HERO_SIZES = "(max-width: 680px) 100vw, 69vw"
+UPDATED_ROOM_GALLERIES = ("standard-double", "deluxe-twin", "deluxe-double", "penthouse-suite")
 
 
 def load(name):
@@ -237,7 +239,7 @@ def section_hero(t, base, lang, hotel_logo, langs_html):
     h = t["hero"]
     b = t["booking"]
     guests = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, 7))
-    photo = img(base, HERO_PHOTO, t["photos"][HERO_PHOTO], "100vw", eager=True)
+    photo = img(base, HERO_PHOTO, t["photos"][HERO_PHOTO], HERO_SIZES, eager=True)
     section_links = "".join(f'<a href="#fah-{key}">{e(t["nav"][key])}</a>' for key in ("rooms", "area", "hotel", "reviews", "contacts"))
     return f'''
 <section class="fah-cover fah-hero">
@@ -275,6 +277,15 @@ def section_hero(t, base, lang, hotel_logo, langs_html):
 </section>'''
 
 
+def room_slides(t, photos, base):
+    gallery = t["gallery"]
+    return "".join(
+        f'<li><button type="button" class="fah-zoom" aria-label="{e(gallery["open"])} {index} {e(gallery["of"])} {len(photos)}">'
+        + img(base, slug, t["photos"][slug], "(min-width: 900px) 60vw, 100vw") + "</button></li>"
+        for index, slug in enumerate(photos, start=1)
+    )
+
+
 def section_rooms(t, rooms, base, lang, booking):
     rt = t["rooms"]
     fits = "".join(f'<button type="button" class="fah-chip" data-fit="{k}" aria-pressed="false">{e(v)}</button>'
@@ -294,10 +305,7 @@ def section_rooms(t, rooms, base, lang, booking):
                  f'<span class="fah-tab__meta">{e(size)} · {e(guests)}</span><span class="fah-tab__match">{e(rt["match"])}</span></button>')
         n = len(r["photos"])
         if n:
-            slides = "".join(
-                f'<li><button type="button" class="fah-zoom" aria-label="{e(t["gallery"]["open"])} {k + 1} {e(t["gallery"]["of"])} {n}">'
-                + img(base, s, t["photos"][s], "(min-width: 900px) 60vw, 100vw") + "</button></li>"
-                for k, s in enumerate(r["photos"]))
+            slides = room_slides(t, r["photos"], base)
             media = (f'<div class="fah-room__media"><ul class="fah-track">{slides}</ul>'
                      f'<button type="button" class="fah-nav fah-prev" aria-label="{e(t["gallery"]["prev"])}">{ICON["l"]}</button>'
                      f'<button type="button" class="fah-nav fah-next" aria-label="{e(t["gallery"]["next"])}">{ICON["r"]}</button>'
@@ -650,10 +658,16 @@ def main():
     places, routes, m = load("places.json")["places"], load("routes.json"), load("map.json")
     css = minify_css((ROOT / "scripts/fah.css").read_text(encoding="utf-8"))
     js = (ROOT / "scripts/fah.js").read_text(encoding="utf-8").strip()
+    asset_base = cfg.get("asset_base", "").rstrip("/") or "ASSET_BASE_NOT_SET"
     published_copy = {
         lang: {
             "lead": text["hero"]["lead"],
             "checkin": text["hotel"]["facts"][0],
+            "heroImage": img(asset_base, HERO_PHOTO, text["photos"][HERO_PHOTO], HERO_SIZES, eager=True),
+            "roomSlides": {
+                room["id"]: room_slides(text, room["photos"], asset_base)
+                for room in rooms if room["id"] in UPDATED_ROOM_GALLERIES
+            },
         }
         for lang, text in texts.items()
     }
@@ -677,7 +691,6 @@ def main():
     data = (texts, rooms, places, routes, m, load("reviews.json"))
     assets = (css, js, (full, header))
     lds = {}
-    asset_base = cfg.get("asset_base", "").rstrip("/") or "ASSET_BASE_NOT_SET"
     for lang in LANGS:
         tilda = render(lang, cfg, data, assets, asset_base, lambda l: cfg["pages"][l], inline=False)
         # Tilda refuses T123 blocks whose saved form data is over 120 000 characters (JSON-encoded)

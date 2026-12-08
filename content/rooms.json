@@ -7,10 +7,10 @@
       "solo"
     ],
     "photos": [
-      "cozy-bed",
-      "cozy-bed-2",
-      "cozy-window",
-      "cozy-bathroom"
+      "standard-double-photo-12",
+      "standard-double-photo-17",
+      "standard-double-photo-01",
+      "standard-double-photo-13"
     ],
     "en": {
       "name": "Standard Double",
@@ -94,12 +94,10 @@
       "friends"
     ],
     "photos": [
-      "fah-twin-window",
-      "twin-main",
-      "twin-beds",
-      "twin-beds-2",
-      "twin-tv",
-      "twin-bathroom"
+      "deluxe-twin-0091",
+      "deluxe-twin-0094",
+      "deluxe-twin-0106",
+      "deluxe-twin-0111"
     ],
     "en": {
       "name": "Deluxe Twin",
@@ -183,12 +181,10 @@
       "couple"
     ],
     "photos": [
-      "fah-room-red",
-      "king-red",
-      "king-charcoal",
-      "king-reverse",
-      "king-bed",
-      "king-bathroom"
+      "deluxe-double-0145",
+      "deluxe-double-0117",
+      "deluxe-double-0164",
+      "deluxe-double-0152"
     ],
     "en": {
       "name": "Deluxe Double",
@@ -272,12 +268,11 @@
       "occasion"
     ],
     "photos": [
-      "fah-suite-screen",
-      "suite-bedroom",
-      "suite-living",
-      "suite-living-2",
-      "suite-bathroom",
-      "suite-bath"
+      "penthouse-photo-15",
+      "penthouse-photo-30",
+      "penthouse-photo-40",
+      "penthouse-photo-08",
+      "penthouse-photo-21"
     ],
     "en": {
       "name": "Penthouse Suite",

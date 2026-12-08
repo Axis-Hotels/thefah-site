@@ -9,13 +9,20 @@
   var $$ = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Apply the current copy to previously pasted Tilda blocks during rollout. */
+  /* Apply published content to previously pasted Tilda blocks. */
   var publication = /* TILDA_PAGE_COPY */ null;
   if (publication && root.closest('#allrecords')) {
     var copy = publication.languages[root.lang];
     if (copy) {
       var lead = $('.fah-cover__lead');
       if (lead) lead.textContent = copy.lead;
+      var cover = $('.fah-cover__visual .fah-zoom');
+      if (cover) cover.innerHTML = copy.heroImage;
+      $$('[data-room]').forEach(function (room) {
+        var slides = copy.roomSlides[room.dataset.room];
+        var track = $('.fah-track', room);
+        if (slides && track) track.innerHTML = slides;
+      });
       var checkin = $('.fah-stay li');
       if (checkin) {
         var label = document.createElement('span');

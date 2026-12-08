@@ -8,9 +8,15 @@
     ],
     "photos": [
       "standard-double-photo-12",
+      "standard-double-photo-11",
+      "standard-double-photo-13",
       "standard-double-photo-17",
       "standard-double-photo-01",
-      "standard-double-photo-13"
+      "standard-double-photo-21",
+      "standard-double-photo-15",
+      "standard-double-photo-14",
+      "standard-double-photo-16",
+      "standard-double-photo-08"
     ],
     "en": {
       "name": "Standard Double",
@@ -95,9 +101,18 @@
     ],
     "photos": [
       "deluxe-twin-0091",
+      "deluxe-twin-0090",
+      "deluxe-twin-0111",
       "deluxe-twin-0094",
+      "deluxe-twin-0092",
+      "deluxe-twin-0098",
+      "deluxe-twin-0112",
+      "deluxe-twin-0113",
+      "deluxe-twin-0089",
+      "deluxe-twin-0114",
       "deluxe-twin-0106",
-      "deluxe-twin-0111"
+      "deluxe-twin-0107",
+      "deluxe-twin-0115"
     ],
     "en": {
       "name": "Deluxe Twin",
@@ -183,8 +198,32 @@
     "photos": [
       "deluxe-double-0145",
       "deluxe-double-0117",
+      "deluxe-double-0153",
+      "deluxe-double-0125",
+      "deluxe-double-0147",
+      "deluxe-double-0123",
+      "deluxe-double-0126",
+      "deluxe-double-0161",
+      "deluxe-double-0152",
+      "deluxe-double-0143",
+      "deluxe-double-0156",
+      "deluxe-double-0124",
+      "deluxe-double-0148",
+      "deluxe-double-0121",
+      "deluxe-double-0167",
+      "deluxe-double-0120",
+      "deluxe-double-0173",
+      "deluxe-double-0144",
       "deluxe-double-0164",
-      "deluxe-double-0152"
+      "deluxe-double-0119",
+      "deluxe-double-0151",
+      "deluxe-double-0133",
+      "deluxe-double-0116",
+      "deluxe-double-0159",
+      "deluxe-double-0179",
+      "deluxe-double-0149",
+      "deluxe-double-0128",
+      "deluxe-double-0140"
     ],
     "en": {
       "name": "Deluxe Double",
@@ -269,10 +308,32 @@
     ],
     "photos": [
       "penthouse-photo-15",
-      "penthouse-photo-30",
+      "penthouse-photo-31",
       "penthouse-photo-40",
+      "penthouse-photo-03",
       "penthouse-photo-08",
-      "penthouse-photo-21"
+      "penthouse-photo-17",
+      "penthouse-photo-10",
+      "penthouse-photo-37",
+      "penthouse-photo-01",
+      "penthouse-photo-38",
+      "penthouse-photo-05",
+      "penthouse-photo-09",
+      "penthouse-photo-04",
+      "penthouse-photo-13",
+      "penthouse-photo-19",
+      "penthouse-photo-25",
+      "penthouse-photo-06",
+      "penthouse-photo-33",
+      "penthouse-photo-21",
+      "penthouse-photo-39",
+      "penthouse-photo-34",
+      "penthouse-photo-26",
+      "penthouse-photo-14",
+      "penthouse-photo-35",
+      "penthouse-photo-32",
+      "penthouse-photo-36",
+      "penthouse-photo-02"
     ],
     "en": {
       "name": "Penthouse Suite",
@@ -372,8 +433,8 @@
       "family"
     ],
     "photos": [
-      "fah-suite-screen",
-      "suite-bedroom"
+      "penthouse-photo-28",
+      "penthouse-photo-20"
     ],
     "en": {
       "name": "Two-bedroom Deluxe",
@@ -457,8 +518,8 @@
       "family"
     ],
     "photos": [
-      "fah-suite-screen",
-      "suite-bedroom"
+      "suite-bedroom",
+      "penthouse-photo-29"
     ],
     "en": {
       "name": "Three-bedroom Deluxe",

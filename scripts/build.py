@@ -29,7 +29,6 @@ SVG_NS = "http://www.w3.org/2000/svg"
 HOTEL_PHOTOS = ["hotel-lounge", "hotel-facade", "hotel-entrance"]
 HERO_PHOTO = "penthouse-photo-30"
 HERO_SIZES = "(max-width: 680px) 100vw, 69vw"
-UPDATED_ROOM_GALLERIES = ("standard-double", "deluxe-twin", "deluxe-double", "penthouse-suite")
 
 
 def load(name):
@@ -666,7 +665,7 @@ def main():
             "heroImage": img(asset_base, HERO_PHOTO, text["photos"][HERO_PHOTO], HERO_SIZES, eager=True),
             "roomSlides": {
                 room["id"]: room_slides(text, room["photos"], asset_base)
-                for room in rooms if room["id"] in UPDATED_ROOM_GALLERIES
+                for room in rooms if room["photos"]
             },
         }
         for lang, text in texts.items()

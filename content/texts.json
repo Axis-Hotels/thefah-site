@@ -162,7 +162,7 @@
     },
     "contacts": {
       "kicker": "Contacts",
-      "title": "See you under the Bangkok sky",
+      "title": "Contact The Fah",
       "address": "Address",
       "phone": "Phone",
       "email": "Email",
@@ -297,6 +297,18 @@
       "penthouse-photo-32": "Penthouse Suite: View from or towards the entrance",
       "penthouse-photo-36": "Penthouse Suite: Safe and shelves",
       "penthouse-photo-02": "Penthouse Suite: Wardrobe and storage"
+    },
+    "benefits": {
+      "offers": {
+        "title": "Offers and special rates",
+        "text": "Children under 3 stay free at The Fah. Explore other current offers on the AXIS Bangkok website.",
+        "button": "View offers"
+      },
+      "loyalty": {
+        "title": "AXIS loyalty program",
+        "text": "Learn how to earn points on your stays and use them on future trips. Find membership terms and sign-up on the program page.",
+        "button": "Explore the program"
+      }
     }
   },
   "ru": {
@@ -465,7 +477,7 @@
     },
     "contacts": {
       "kicker": "Контакты",
-      "title": "До встречи под небом Бангкока",
+      "title": "Контакты The Fah",
       "address": "Адрес",
       "phone": "Телефон",
       "email": "Почта",
@@ -600,6 +612,18 @@
       "penthouse-photo-32": "Penthouse Suite: Вид от входа или в сторону двери",
       "penthouse-photo-36": "Penthouse Suite: Сейф и полки",
       "penthouse-photo-02": "Penthouse Suite: Шкаф и место для вещей"
+    },
+    "benefits": {
+      "offers": {
+        "title": "Акции и специальные предложения",
+        "text": "В The Fah дети до 3 лет проживают бесплатно. Другие актуальные предложения ищите на странице AXIS Bangkok.",
+        "button": "Смотреть акции"
+      },
+      "loyalty": {
+        "title": "Программа лояльности AXIS",
+        "text": "Узнайте, как копить баллы за проживание и использовать их в следующих поездках. Условия и регистрация доступны на странице программы.",
+        "button": "О программе"
+      }
     }
   },
   "th": {
@@ -765,7 +789,7 @@
     },
     "contacts": {
       "kicker": "ติดต่อเรา",
-      "title": "แล้วพบกันใต้ฟ้ากรุงเทพฯ",
+      "title": "ติดต่อ The Fah",
       "address": "ที่อยู่",
       "phone": "โทรศัพท์",
       "email": "อีเมล",
@@ -900,6 +924,18 @@
       "penthouse-photo-32": "Penthouse Suite: มุมมองจากทางเข้าหรือไปทางประตู",
       "penthouse-photo-36": "Penthouse Suite: ตู้เซฟและชั้นวางของ",
       "penthouse-photo-02": "Penthouse Suite: ตู้เสื้อผ้าและพื้นที่เก็บของ"
+    },
+    "benefits": {
+      "offers": {
+        "title": "โปรโมชั่นและข้อเสนอพิเศษ",
+        "text": "เด็กอายุต่ำกว่า 3 ปีเข้าพักฟรีที่ The Fah ดูข้อเสนออื่น ๆ ที่เว็บไซต์ AXIS Bangkok",
+        "button": "ดูโปรโมชั่น"
+      },
+      "loyalty": {
+        "title": "โปรแกรมสมาชิก AXIS",
+        "text": "ดูวิธีสะสมคะแนนจากการเข้าพักและใช้คะแนนในการเดินทางครั้งถัดไป อ่านเงื่อนไขและสมัครได้ที่หน้าโปรแกรมสมาชิก",
+        "button": "ดูรายละเอียด"
+      }
     }
   }
 }

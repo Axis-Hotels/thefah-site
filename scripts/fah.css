@@ -614,13 +614,8 @@
 .fah .fah-btn--copper { background: var(--navy); color: #fff; }
 .fah .fah-btn--copper:hover { background: #345e56; box-shadow: none; }
 .fah-footer .fah-btn--copper { background: #a8c9c8; color: #1d3831; }
-.fah-footer .fah-skybar { position: relative; background: #213d35; }
-.fah-footer .fah-dial { opacity: 1; }
-.fah-footer .fah-city { bottom: 90px; }
 .fah-footer__bottom { background: #172e28; }
 .fah-noimg { background: var(--navy); }
-.fah-footer .fah-sky { background: linear-gradient(to bottom, var(--navy) 0%, var(--navy) 54%, var(--sky2) 86%, var(--sky3)); }
-.fah-footer .fah-sun { top: auto; bottom: 14%; }
 #allrecords .fah-cover a { color: var(--navy); }
 
 /* Shared Bangkok header, search strip and edge-to-edge hotel photography. */
@@ -757,14 +752,33 @@
 .fah-hotel__online { padding: 2px 0 2px 12px; border-left: 2px solid var(--copper-2); }
 .fah-hotel__photos .fah-zoom { height: auto; aspect-ratio: 16/9; }
 .fah-hotel__photos li > span { margin-top: 6px; }
-.fah-footer { padding-top: clamp(32px, 4vw, 58px); }
+.fah-benefits { padding-block: clamp(24px, 4vw, 50px); background: #f1ede5; }
+.fah-benefits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fah-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(22px, 3vw, 40px);
+  background: #e4ece5;
+  border: 1px solid var(--line);
+}
+.fah-benefit--loyalty { background: #dde9e6; }
+.fah-benefit h2 { font-size: clamp(25px, 3vw, 38px); }
+.fah-benefit p { flex: 1; color: var(--slate); }
+.fah-benefit .fah-btn { margin-top: 4px; }
+@media (max-width: 680px) { .fah-benefits__grid { grid-template-columns: minmax(0, 1fr); } }
+
+.fah-footer {
+  padding-top: clamp(32px, 4vw, 58px);
+  background: radial-gradient(ellipse at 18% 22%, #27473f, #1b3631 64%);
+}
 .fah-footer__grid { gap: 20px clamp(26px, 4vw, 60px); padding-bottom: 64px; }
-.fah-footer__logo { width: min(180px, 65%); }
+.fah-footer__logo { width: min(200px, 65%); align-self: center; }
 .fah-footer h2 { margin-bottom: 10px; }
 .fah-footer__lead { margin: 0 0 16px; }
 .fah-contacts { margin-bottom: 16px; }
 .fah-contacts > div { padding-block: 8px; }
-.fah-footer > .fah-city { height: 95px; bottom: 76px; }
 
 @media (max-width: 1020px) {
   .fah-netheader { min-height: 76px; justify-content: space-between; padding: 12px 25px; }

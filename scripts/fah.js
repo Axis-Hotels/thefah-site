@@ -34,6 +34,11 @@
         $('.fah-room__specs', room).textContent = connecting.specs;
         $('[data-room-tab="' + id + '"] .fah-tab__name').textContent = connecting.tab_name;
       });
+      var foot = $('.fah-footer');
+      $$('.fah-sky, .fah-city, .fah-skybar', foot).forEach(function (el) { el.remove(); });
+      $('h2', foot).textContent = copy.contactTitle;
+      var reviews = $('.fah-reviews');
+      if (reviews && !$('.fah-benefits')) reviews.insertAdjacentHTML('beforebegin', copy.benefits);
       var checkin = $('.fah-stay li');
       if (checkin) {
         var label = document.createElement('span');
@@ -105,64 +110,6 @@
   measureSiteMenu();
   window.addEventListener('load', measureSiteMenu);
   window.addEventListener('resize', measureSiteMenu);
-
-  /* ---------- sky: Bangkok time, draggable sun ---------- */
-  var skyPanel = $('.fah-footer');
-  var KEYS = [
-    [0, '#060F1E', '#0E2140', '#1B3358'], [4.8, '#0C1830', '#23335C', '#5A5584'], [6, '#3E5F98', '#C98E98', '#F4C49E'],
-    [7.2, '#5E9BD4', '#A8CBEA', '#F3E1C6'], [12, '#3F86CC', '#86BCE8', '#D5E9F7'], [16.5, '#4C86C2', '#A7C4DF', '#F1DDBE'],
-    [18.2, '#2D3D78', '#C0627A', '#F2A65A'], [19.3, '#141E44', '#3B3A6E', '#9A5C7A'], [20.5, '#081427', '#10264A', '#1F3A60'],
-    [24, '#060F1E', '#0E2140', '#1B3358']
-  ];
-  function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
-  function mix(a, b, t) { var x = hex(a), y = hex(b); return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(x[i] + (y[i] - x[i]) * t); }).join(',') + ')'; }
-  function lum(rgb) { var p = rgb.match(/\d+/g).map(Number); return (0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]) / 255; }
-  function phaseOf(h) { return h < 5.3 || h >= 19.6 ? 'night' : h < 7 ? 'dawn' : h < 17.6 ? 'day' : 'dusk'; }
-  function bangkokHours() { var d = new Date(); return ((d.getUTCHours() + 7) % 24) + d.getUTCMinutes() / 60; }
-  var dial = $('.fah-dial__range');
-  var timeOut = $('.fah-dial__time');
-  var phaseOut = $('.fah-dial__phase');
-  var nowBtn = $('.fah-dial__now');
-  var phases = {};
-  try { phases = JSON.parse(root.getAttribute('data-phases') || '{}'); } catch (err) { phases = {}; }
-  function setSky(h, live) {
-    var i = 0;
-    while (i < KEYS.length - 2 && h >= KEYS[i + 1][0]) i++;
-    var a = KEYS[i], b = KEYS[i + 1], t = (h - a[0]) / (b[0] - a[0]);
-    var c1 = mix(a[1], b[1], t), c2 = mix(a[2], b[2], t), c3 = mix(a[3], b[3], t);
-    var light = (lum(c1) + lum(c2)) / 2 > 0.55;
-    var s = skyPanel.style;
-    s.setProperty('--sky1', c1); s.setProperty('--sky2', c2); s.setProperty('--sky3', c3);
-    var day = h >= 6 && h < 18.6;
-    var p = day ? (h - 6) / 12.6 : ((h >= 18.6 ? h - 18.6 : h + 5.4) / 11.4);
-    var x = 8 + p * 84, y = 62 - Math.sin(p * Math.PI) * 50;
-    s.setProperty('--sun-x', x + '%'); s.setProperty('--sun-y', y + '%');
-    s.setProperty('--sun-c', day ? (h < 7.5 || h > 17 ? '#FFC98A' : '#FFF4D6') : '#E9EEF6');
-    s.setProperty('--sun-glow', day ? 'rgba(255,214,150,.45)' : 'rgba(233,238,246,.25)');
-    s.setProperty('--sun-glow2', day ? 'rgba(255,214,150,.18)' : 'rgba(233,238,246,.08)');
-    s.setProperty('--sun-s', day ? '54px' : '34px');
-    var night = h < 5.6 || h >= 19.2 ? 1 : h < 6.6 ? (6.6 - h) : h > 18.2 ? (h - 18.2) : 0;
-    s.setProperty('--stars', String(Math.min(1, night)));
-    s.setProperty('--lights', String(Math.max(0.12, Math.min(1, night * 1.2 + (h > 17.4 && h < 19.2 ? 0.5 : 0)))));
-    s.setProperty('--city', light ? 'rgba(16,40,67,.88)' : mix('#040A15', a[1], 0.25));
-    var fg = light ? '#102843' : '#F7F4EE';
-    s.setProperty('--hero-fg', fg);
-    skyPanel.setAttribute('data-phase', phaseOf(h));
-    skyPanel.setAttribute('data-fg', light ? 'dark' : 'light');
-    var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
-    if (mm === 60) { hh = (hh + 1) % 24; mm = 0; }
-    timeOut.textContent = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
-    phaseOut.textContent = (phases[phaseOf(h)] || phaseOf(h)) + (live ? ' · ' + (phases.now || 'now') : '');
-    nowBtn.hidden = !!live;
-  }
-  var live = true;
-  function tick() { if (live) { var h = bangkokHours(); dial.value = h; setSky(h, true); } }
-  tick();
-  setInterval(tick, 60000);
-  dial.addEventListener('input', function () { live = false; skyPanel.classList.add('is-dragging'); setSky(parseFloat(dial.value), false); });
-  dial.addEventListener('change', function () { skyPanel.classList.remove('is-dragging'); });
-  nowBtn.addEventListener('click', function () { live = true; tick(); });
-  window.addEventListener('resize', function () { setSky(parseFloat(dial.value), live); });
 
   /* hero slideshow */
   var slides = $$('.fah-arch__slide');

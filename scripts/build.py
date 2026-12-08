@@ -11,7 +11,6 @@ Python standard library only: python3 scripts/build.py
 """
 import json
 import math
-import random
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -81,46 +80,6 @@ def logo_svgs(p):
               "</svg>")
     standalone = full.replace(' role="img"', ' color="#102843" role="img"') + "\n"
     return full, header, standalone
-
-
-# ---------- skyline ----------
-
-def skyline(seed, cls):
-    rnd = random.Random(seed)
-    W, H = 1600, 340
-    city, wins = [], {"s": [], "a": [], "b": [], "c": []}
-    x = -10
-    while x < W:
-        w = rnd.randint(34, 96)
-        h = rnd.choice([rnd.randint(50, 130), rnd.randint(90, 190), rnd.randint(150, 250)])
-        if 1040 < x < 1140:  # Mahanakhon-like tower with carved "pixels"
-            w, h = 64, 318
-            top = H - h
-            notches = "".join(f"M{x + w - 16} {top + y}h16v{s}h-16z" for y, s in ((30, 22), (78, 30), (140, 18), (196, 26)))
-            city.append(f"M{x} {H}V{top}h{w}V{H}z")
-            wins["s"].append(notches)
-        else:
-            city.append(f"M{x} {H}V{H - h}h{w}V{H}z")
-            if rnd.random() < 0.25:  # spire / crown
-                city.append(f"M{x + w // 2 - 2} {H - h}v-{rnd.randint(14, 40)}h4V{H - h}z")
-        for wx in range(x + 8, x + w - 8, 13):
-            for wy in range(H - h + 14, H - 10, 18):
-                r = rnd.random()
-                if r < 0.05:
-                    key = rnd.choice("abc")
-                elif r < 0.20:
-                    key = "s"
-                else:
-                    continue
-                wins[key].append(f"M{wx} {wy}h4v6h-4z")
-        x += w + rnd.randint(0, 5)
-    out = [f'<svg class="fah-city {cls}" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">',
-           f'<path class="fah-city__b" d="{"".join(city)}"/>']
-    for k, ds in wins.items():
-        if ds:
-            out.append(f'<path class="fah-city__w fah-city__w--{k}" d="{"".join(ds)}"/>')
-    out.append("</svg>")
-    return "".join(out)
 
 
 # ---------- geometry ----------
@@ -500,7 +459,6 @@ def section_faq(t):
 
 
 def section_footer(t, cfg, logos, langs_html, map_link):
-    h = t["hero"]
     c = t["contacts"]
     line_button = ""
     if cfg.get("line_url"):
@@ -508,7 +466,6 @@ def section_footer(t, cfg, logos, langs_html, map_link):
                        f'{e(c["line_btn"])} {ICON["arrow"]}</a>\n          ')
     return f'''
 <footer class="fah-footer" id="fah-contacts">
-  <div class="fah-sky fah-sky--night" aria-hidden="true"><div class="fah-stars"></div><div class="fah-sun"></div></div>
   <div class="fah-wrap fah-footer__grid">
     <div class="fah-footer__logo">{logos[0]}</div>
     <div>
@@ -521,15 +478,23 @@ def section_footer(t, cfg, logos, langs_html, map_link):
         </div>
     </div>
   </div>
-  {skyline(23, "fah-city--footer")}
-  <div class="fah-skybar">
-    <div class="fah-wrap fah-dial">
-      <div class="fah-dial__row"><span class="fah-dial__label">{e(h["sky"])}</span><output class="fah-dial__time">--:--</output><span class="fah-dial__phase"></span><button type="button" class="fah-dial__now">{e(h["now"])}</button></div>
-      <input type="range" min="0" max="23.75" step="0.25" value="12" class="fah-dial__range" aria-label="{e(h["drag"])}">
-    </div>
-  </div>
   <div class="fah-footer__bottom"><div class="fah-wrap"><span>© 2026 {HOTEL_NAME}. {e(t["footer"])}</span><span class="fah-langs">{langs_html}</span></div></div>
 </footer>'''
+
+
+def section_benefits(t, lang):
+    offers_anchor = "#rec5096805001" if lang == "th" else "#offers"
+    links = {"offers": f"https://axis-hotels.com/{lang}/bangkok{offers_anchor}",
+             "loyalty": f"https://axis-hotels.com/{lang}/loyalty"}
+    cards = []
+    for key, url in links.items():
+        copy = t["benefits"][key]
+        cards.append(f'''<section class="fah-benefit fah-benefit--{key}" id="fah-{key}" aria-labelledby="fah-{key}-title">
+          <h2 id="fah-{key}-title">{e(copy["title"])}</h2>
+          <p>{e(copy["text"])}</p>
+          <a class="fah-btn fah-btn--navy" href="{e(url)}">{e(copy["button"])} {ICON["arrow"]}</a>
+        </section>''')
+    return '<div class="fah-section fah-benefits"><div class="fah-wrap fah-benefits__grid">' + "".join(cards) + '</div></div>'
 
 
 def section_reviews(reviews, lang):
@@ -582,12 +547,13 @@ def render(lang, cfg, data, assets, base, lang_href, inline=True):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fonts}&display=swap">
 {style_tag}
-<div class="fah fah--{lang}" lang="{lang}" id="fah-top" data-fah='{e(json.dumps(root_data, ensure_ascii=False))}' data-phases='{e(json.dumps(dict(t["hero"]["phases"], now=t["hero"]["now"]), ensure_ascii=False))}'>
+<div class="fah fah--{lang}" lang="{lang}" id="fah-top" data-fah='{e(json.dumps(root_data, ensure_ascii=False))}'>
 <main>
 {section_hero(t, base, lang, logos[1], langs_html)}
 {section_rooms(t, rooms, base, lang, booking)}
 {section_area(t, places, routes, m, lang, base, map_link)}
 {section_hotel(t, base)}
+{section_benefits(t, lang)}
 {section_reviews(reviews, lang)}
 </main>
 {section_footer(t, cfg, logos, langs_html, map_link)}
@@ -665,6 +631,8 @@ def main():
         lang: {
             "lead": text["hero"]["lead"],
             "checkin": text["hotel"]["facts"][0],
+            "contactTitle": text["contacts"]["title"],
+            "benefits": section_benefits(text, lang),
             "heroImage": img(asset_base, HERO_PHOTO, text["photos"][HERO_PHOTO], HERO_SIZES, eager=True),
             "roomSlides": {
                 room["id"]: room_slides(text, room["photos"], asset_base)

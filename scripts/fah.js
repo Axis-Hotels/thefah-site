@@ -37,8 +37,10 @@
       var foot = $('.fah-footer');
       $$('.fah-sky, .fah-city, .fah-skybar', foot).forEach(function (el) { el.remove(); });
       $('h2', foot).textContent = copy.contactTitle;
+      var benefits = $('.fah-benefits');
       var reviews = $('.fah-reviews');
-      if (reviews && !$('.fah-benefits')) reviews.insertAdjacentHTML('beforebegin', copy.benefits);
+      if (benefits) benefits.outerHTML = copy.benefits;
+      else if (reviews) reviews.insertAdjacentHTML('beforebegin', copy.benefits);
       var checkin = $('.fah-stay li');
       if (checkin) {
         var label = document.createElement('span');
@@ -110,6 +112,25 @@
   measureSiteMenu();
   window.addEventListener('load', measureSiteMenu);
   window.addEventListener('resize', measureSiteMenu);
+
+  var offersTrack = $('.fah-offers__track');
+  if (offersTrack) {
+    var offerButtons = $$('[data-offer-step]');
+    function updateOfferButtons() {
+      offerButtons[0].disabled = offersTrack.scrollLeft < 2;
+      offerButtons[1].disabled = offersTrack.scrollLeft + offersTrack.clientWidth >= offersTrack.scrollWidth - 2;
+    }
+    offerButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var slides = offersTrack.children;
+        var distance = slides[1].offsetLeft - slides[0].offsetLeft;
+        offersTrack.scrollBy({ left: Number(button.dataset.offerStep) * distance, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    offersTrack.addEventListener('scroll', updateOfferButtons, { passive: true });
+    window.addEventListener('resize', updateOfferButtons);
+    updateOfferButtons();
+  }
 
   /* hero slideshow */
   var slides = $$('.fah-arch__slide');

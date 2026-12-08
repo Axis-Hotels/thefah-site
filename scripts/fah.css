@@ -752,22 +752,104 @@
 .fah-hotel__online { padding: 2px 0 2px 12px; border-left: 2px solid var(--copper-2); }
 .fah-hotel__photos .fah-zoom { height: auto; aspect-ratio: 16/9; }
 .fah-hotel__photos li > span { margin-top: 6px; }
-.fah-benefits { padding-block: clamp(24px, 4vw, 50px); background: #f1ede5; }
-.fah-benefits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.fah-benefit {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: clamp(22px, 3vw, 40px);
-  background: #e4ece5;
-  border: 1px solid var(--line);
+.fah .fah-offers {
+  background: #233833;
+  color: #fffdfd;
+  padding-block: clamp(44px, 7vw, 90px);
 }
-.fah-benefit--loyalty { background: #dde9e6; }
-.fah-benefit h2 { font-size: clamp(25px, 3vw, 38px); }
-.fah-benefit p { flex: 1; color: var(--slate); }
-.fah-benefit .fah-btn { margin-top: 4px; }
-@media (max-width: 680px) { .fah-benefits__grid { grid-template-columns: minmax(0, 1fr); } }
+.fah-offers__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.fah-offers h2 { font-size: clamp(29px, 4vw, 48px); }
+.fah-offers__head p { max-width: 39em; margin-top: 16px; font: 400 clamp(16px, 1.65vw, 21px)/1.5 var(--display); }
+.fah-offers__controls { display: flex; gap: 6px; flex: none; }
+.fah-offers__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  color: #233833;
+  background: #fff;
+}
+.fah-offers__arrow svg, .fah-offers__link svg { width: 20px; height: 20px; }
+.fah-offers__arrow:disabled { opacity: .55; cursor: default; }
+.fah-offers__track {
+  display: flex;
+  gap: clamp(12px, 2vw, 22px);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.fah-offers__track::-webkit-scrollbar { display: none; }
+.fah-offers__track li {
+  flex: 0 0 53%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(16px, 2.4vw, 30px);
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: #192c28;
+}
+.fah-offers__track li:last-child { scroll-snap-align: end; }
+.fah-offers__track img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.fah .fah-offers__link, #allrecords .fah .fah-offers__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fah-loyalty {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(420px, 58vw, 670px);
+  padding-block: 64px;
+  color: white;
+  text-align: center;
+  background: #233833;
+}
+.fah-loyalty__image, .fah-loyalty::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.fah-loyalty__image { object-fit: cover; object-position: center 54%; }
+.fah-loyalty::before { content: ""; z-index: -1; background: rgba(12, 25, 23, .54); }
+.fah-loyalty h2 { font: 600 clamp(28px, 3.8vw, 48px)/1.16 var(--display); text-transform: uppercase; }
+.fah-loyalty p { max-width: 40em; margin: 22px auto 28px; font: 400 clamp(16px, 2vw, 23px)/1.45 var(--display); }
+.fah .fah-loyalty__button, #allrecords .fah .fah-loyalty__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 10px 34px;
+  border-radius: 50px;
+  background: #5b999b;
+  color: #101f1c;
+  font: 600 15px/1.3 var(--display);
+  text-transform: uppercase;
+}
+.fah-loyalty__button:hover { background: #83bbba; }
+@media (max-width: 680px) {
+  .fah-offers__head { flex-wrap: wrap; }
+  .fah-offers__controls { margin-inline-start: auto; }
+  .fah-offers__track li { flex-basis: 86%; }
+  .fah-loyalty { min-height: 420px; padding-block: 48px; }
+}
 
 .fah-footer {
   padding-top: clamp(32px, 4vw, 58px);

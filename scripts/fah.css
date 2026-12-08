@@ -722,6 +722,46 @@
 .fah-head { margin-bottom: clamp(18px, 2.5vw, 30px); }
 .fah-rooms__grid { gap: clamp(18px, 3vw, 40px); }
 .fah-rooms__side { gap: 16px; }
+.fah-room-picker { display: none; }
+@media (max-width: 900px) {
+  .fah .fah-rooms__side { gap: 8px; }
+  .fah.is-js .fah-room-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--navy);
+  }
+  .fah-room-picker__label { display: grid; justify-items: start; font-size: 14px; }
+  .fah-room-picker__details {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .fah-room-picker__details svg { width: 15px; height: 15px; transform: rotate(90deg); }
+  .fah-room-picker__steps { display: flex; align-items: center; gap: 6px; flex: none; }
+  .fah-room-picker__steps button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--navy);
+    border-radius: 50%;
+    color: var(--ivory);
+    background: var(--navy);
+  }
+  .fah-room-picker__steps button:disabled { color: var(--muted); background: transparent; border-color: var(--line); }
+  .fah-room-picker__steps svg { width: 18px; height: 18px; }
+  .fah-room-picker__count { min-width: 32px; text-align: center; font-variant-numeric: tabular-nums; font-size: 13px; }
+  .fah .fah-tabs { margin-inline: 0; padding: 4px 2px 6px; scroll-snap-type: x proximity; scroll-padding-inline: 2px; }
+  .fah .fah-tab { scroll-snap-align: start; }
+  .fah .fah-tab.is-on { background: #e2ebe5; box-shadow: inset 0 0 0 1px var(--navy); }
+  .fah-room__main h3 { scroll-margin-top: calc(var(--site-menu, 0px) + 16px); }
+}
 .fah-allrooms { margin-top: 24px; padding-top: 14px; }
 .fah-area .fah-head--row { display: block; }
 .fah-area .fah-head .fah-lead { max-width: 70ch; margin-top: 10px; }

@@ -37,6 +37,12 @@
       var foot = $('.fah-footer');
       $$('.fah-sky, .fah-city, .fah-skybar, .fah-footer__bottom .fah-langs', foot).forEach(function (el) { el.remove(); });
       $('h2', foot).textContent = copy.contactTitle;
+      var roomTabs = $('.fah-tabs');
+      if (roomTabs && !$('.fah-room-picker')) {
+        roomTabs.id = 'fah-room-tabs';
+        roomTabs.setAttribute('aria-label', copy.roomPickerLabel);
+        roomTabs.insertAdjacentHTML('beforebegin', copy.roomPicker);
+      }
       var benefits = $('.fah-benefits');
       var reviews = $('.fah-reviews');
       if (benefits) benefits.outerHTML = copy.benefits;
@@ -223,15 +229,41 @@
   var tabs = $$('[data-room-tab]');
   var rooms = $$('.fah-room');
   var squares = $$('.fah-scale rect');
+  var pickerSteps = $$('[data-room-step]');
+  var pickerCount = $('.fah-room-picker__count');
+  var pickerDetails = $('.fah-room-picker__details');
+  var selectedRoom = 0;
   function showRoom(id, scroll) {
+    selectedRoom = tabs.findIndex(function (t) { return t.dataset.roomTab === id; });
     tabs.forEach(function (t) { var on = t.getAttribute('data-room-tab') === id; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
     rooms.forEach(function (r) { r.classList.toggle('is-on', r.getAttribute('data-room') === id); });
     squares.forEach(function (s) { s.classList.toggle('is-on', s.getAttribute('data-room-ref') === id); });
     if (galleryUpdaters[id]) setTimeout(galleryUpdaters[id], 30);
-    var tab = tabs.filter(function (t) { return t.getAttribute('data-room-tab') === id; })[0];
-    if (tab && tab.parentNode.scrollWidth > tab.parentNode.clientWidth) tab.parentNode.scrollTo({ left: tab.offsetLeft - 16, behavior: 'smooth' });
+    var tab = tabs[selectedRoom];
+    if (tab && tab.parentElement.scrollWidth > tab.parentElement.clientWidth) {
+      var list = tab.parentElement;
+      var offset = tab.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+      list.scrollTo({ left: offset - 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    if (pickerCount) {
+      pickerCount.textContent = (selectedRoom + 1) + ' / ' + tabs.length;
+      pickerSteps[0].disabled = selectedRoom <= 0;
+      pickerSteps[1].disabled = selectedRoom >= tabs.length - 1;
+    }
     if (scroll && window.innerWidth < 900) $('.fah-rooms__stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
+  pickerSteps.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var tab = tabs[selectedRoom + Number(button.dataset.roomStep)];
+      if (tab) showRoom(tab.dataset.roomTab);
+    });
+  });
+  if (pickerDetails) pickerDetails.addEventListener('click', function () {
+    var heading = $('.fah-room.is-on .fah-room__main h3');
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
   tabs.forEach(function (t) { t.addEventListener('click', function () { showRoom(t.getAttribute('data-room-tab')); }); });
   squares.forEach(function (s) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { showRoom(s.getAttribute('data-room-ref')); }); });
   showRoom(tabs[0].getAttribute('data-room-tab'));

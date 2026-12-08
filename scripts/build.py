@@ -245,6 +245,21 @@ def room_slides(t, photos, base):
     )
 
 
+def room_picker(t, count):
+    picker = t["rooms"]["picker"]
+    return f'''<div class="fah-room-picker">
+      <div class="fah-room-picker__label">
+        <strong>{e(picker["label"])}</strong>
+        <button type="button" class="fah-room-picker__details">{e(picker["details"])} {ICON["arrow"]}</button>
+      </div>
+      <div class="fah-room-picker__steps">
+        <button type="button" data-room-step="-1" aria-label="{e(picker["previous"])}" aria-controls="fah-room-tabs" disabled>{ICON["l"]}</button>
+        <span class="fah-room-picker__count" role="status">1 / {count}</span>
+        <button type="button" data-room-step="1" aria-label="{e(picker["next"])}" aria-controls="fah-room-tabs">{ICON["r"]}</button>
+      </div>
+    </div>'''
+
+
 def section_rooms(t, rooms, base, lang, booking):
     rt = t["rooms"]
     fits = "".join(f'<button type="button" class="fah-chip" data-fit="{k}" aria-pressed="false">{e(v)}</button>'
@@ -313,7 +328,8 @@ def section_rooms(t, rooms, base, lang, booking):
     </div>
     <div class="fah-rooms__grid">
       <aside class="fah-rooms__side">
-        <div class="fah-tabs" role="tablist">{tabs}</div>
+        {room_picker(t, len(rooms))}
+        <div class="fah-tabs" id="fah-room-tabs" aria-label="{e(rt["picker"]["label"])}" role="tablist">{tabs}</div>
         <figure class="fah-scale">
           <svg viewBox="0 0 104 104" aria-hidden="true">{squares}</svg>
           <figcaption><b>{e(rt["size_title"])}</b>{e(rt["size_note"])}</figcaption>
@@ -646,6 +662,8 @@ def main():
             "lead": text["hero"]["lead"],
             "checkin": text["hotel"]["facts"][0],
             "contactTitle": text["contacts"]["title"],
+            "roomPicker": room_picker(text, len(rooms)),
+            "roomPickerLabel": text["rooms"]["picker"]["label"],
             "benefits": section_benefits(text, lang, asset_base),
             "heroImage": img(asset_base, HERO_PHOTO, text["photos"][HERO_PHOTO], HERO_SIZES, eager=True),
             "roomSlides": {

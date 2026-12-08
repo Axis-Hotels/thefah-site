@@ -95,7 +95,13 @@
         "bedrooms"
       ],
       "amenities_note": "Standard Double, Deluxe Twin and Deluxe Double rooms have a minibar or refrigerator. The Penthouse Suite has its own kitchen.",
-      "equipment_title": "Room amenities"
+      "equipment_title": "Room amenities",
+      "picker": {
+        "label": "Room categories",
+        "details": "Room details",
+        "previous": "Previous room category",
+        "next": "Next room category"
+      }
     },
     "hotel": {
       "kicker": "The hotel",
@@ -413,7 +419,13 @@
         "спален"
       ],
       "amenities_note": "В номерах Standard Double, Deluxe Twin и Deluxe Double есть мини-бар или холодильник. В Penthouse Suite есть собственная кухня.",
-      "equipment_title": "Оснащение"
+      "equipment_title": "Оснащение",
+      "picker": {
+        "label": "Категории номеров",
+        "details": "К описанию",
+        "previous": "Предыдущая категория",
+        "next": "Следующая категория"
+      }
     },
     "hotel": {
       "kicker": "Отель",
@@ -730,7 +742,13 @@
         "ห้องนอน"
       ],
       "amenities_note": "ห้อง Standard Double, Deluxe Twin และ Deluxe Double มีมินิบาร์หรือตู้เย็น ส่วน Penthouse Suite มีครัวส่วนตัว",
-      "equipment_title": "สิ่งอำนวยความสะดวก"
+      "equipment_title": "สิ่งอำนวยความสะดวก",
+      "picker": {
+        "label": "ประเภทห้องพัก",
+        "details": "ดูรายละเอียด",
+        "previous": "ประเภทห้องก่อนหน้า",
+        "next": "ประเภทห้องถัดไป"
+      }
     },
     "hotel": {
       "kicker": "โรงแรม",

@@ -671,7 +671,7 @@ def main():
                 for room in rooms if room["photos"]
             },
             "connectingRooms": {
-                room["id"]: {key: room[lang][key] for key in ("tab_name", "text", "specs", "subtitle")}
+                room["id"]: {key: room[lang][key] for key in ("name", "tab_name", "text", "specs", "subtitle")}
                 for room in rooms if room[lang].get("tab_name")
             },
         }

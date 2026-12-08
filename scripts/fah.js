@@ -27,7 +27,9 @@
         if (!connecting) return;
         var media = $('.fah-room__media', room);
         if (media) (media.closest('figure') || media).remove();
-        $('.fah-room__subtitle', room).textContent = connecting.subtitle;
+        var subtitle = $('.fah-room__subtitle', room);
+        subtitle.textContent = connecting.subtitle;
+        subtitle.parentElement.replaceChildren(connecting.name + ' ', subtitle);
         $('.fah-room__text', room).textContent = connecting.text;
         $('.fah-room__specs', room).textContent = connecting.specs;
         $('[data-room-tab="' + id + '"] .fah-tab__name').textContent = connecting.tab_name;

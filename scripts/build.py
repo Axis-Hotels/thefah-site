@@ -459,7 +459,7 @@ def section_faq(t):
 </section>'''
 
 
-def section_footer(t, cfg, logos, langs_html, map_link):
+def section_footer(t, cfg, logos, map_link):
     c = t["contacts"]
     line_button = ""
     if cfg.get("line_url"):
@@ -479,7 +479,7 @@ def section_footer(t, cfg, logos, langs_html, map_link):
         </div>
     </div>
   </div>
-  <div class="fah-footer__bottom"><div class="fah-wrap"><span>© 2026 {HOTEL_NAME}. {e(t["footer"])}</span><span class="fah-langs">{langs_html}</span></div></div>
+  <div class="fah-footer__bottom"><div class="fah-wrap"><span>© 2026 {HOTEL_NAME}. {e(t["footer"])}</span></div></div>
 </footer>'''
 
 
@@ -570,7 +570,7 @@ def render(lang, cfg, data, assets, base, lang_href, inline=True):
 {section_benefits(t, lang, base)}
 {section_reviews(reviews, lang)}
 </main>
-{section_footer(t, cfg, logos, langs_html, map_link)}
+{section_footer(t, cfg, logos, map_link)}
 <div class="fah-bookbar"><a class="fah-btn fah-btn--copper" href="{e(booking)}" data-fah-book>{e(t["book"])}</a><a class="fah-btn fah-btn--line" href="#fah-contacts">{e(t["nav"]["contacts"])}</a></div>
 <div class="fah-lightbox" hidden role="dialog" aria-modal="true" aria-label="{e(t["gallery"]["open"])}">
   <img alt=""><p class="fah-lightbox__caption"></p>

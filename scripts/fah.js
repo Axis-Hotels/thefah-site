@@ -35,7 +35,7 @@
         $('[data-room-tab="' + id + '"] .fah-tab__name').textContent = connecting.tab_name;
       });
       var foot = $('.fah-footer');
-      $$('.fah-sky, .fah-city, .fah-skybar', foot).forEach(function (el) { el.remove(); });
+      $$('.fah-sky, .fah-city, .fah-skybar, .fah-footer__bottom .fah-langs', foot).forEach(function (el) { el.remove(); });
       $('h2', foot).textContent = copy.contactTitle;
       var benefits = $('.fah-benefits');
       var reviews = $('.fah-reviews');
